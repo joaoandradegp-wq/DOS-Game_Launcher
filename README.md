@@ -118,24 +118,6 @@ It offers integration with the following games in their original or GOG versions
 
 <td width="50%" valign="top">
 
-#### 🌐 MULTIPLAYER
-
-<ul>
-<li><b>SERVER:</b><br>
-Choose your in-game name, select the number of players, and provide your Local or Internet IP address along with the connection Port to the other players.
-</li>
-<br>
-<li><b>CLIENT:</b><br>
-Choose your in-game name, select the number of players, and then enter the IP address and connection Port provided by the server host.
-</li>
-</ul>
-
-</td>
-</tr>
-
-<tr>
-<td width="50%" valign="top">
-
 #### ⚙️ CONFIGURATIONS
 
 DOS Game Launcher automatically applies optimized settings for each available game.
@@ -172,6 +154,24 @@ DOS Game Launcher automatically applies optimized settings for each available ga
   <ul>
     <li>DOS32A (v9.1.2)</li>
   </ul>
+</li>
+</ul>
+
+</td>
+</tr>
+
+<tr>
+<td width="50%" valign="top">
+
+#### 🌐 MULTIPLAYER
+
+<ul>
+<li><b>SERVER:</b><br>
+Choose your in-game name, select the number of players, and provide your Local or Internet IP address along with the connection Port to the other players.
+</li>
+<br>
+<li><b>CLIENT:</b><br>
+Choose your in-game name, select the number of players, and then enter the IP address and connection Port provided by the server host.
 </li>
 </ul>
 
