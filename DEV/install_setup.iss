@@ -7,18 +7,18 @@
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
 AppId={{340D73A0-1511-46CC-9213-9F5CAD9CD1CD}
 AppName=DOS Game Launcher
-AppVersion=2.3
+AppVersion=3.0
 AppPublisher=JMBA Softwares
 AppPublisherURL=http://phobosfreeware.blogspot.com.br
 AppSupportURL=http://phobosfreeware.blogspot.com.br
 AppUpdatesURL=http://phobosfreeware.blogspot.com.br
 DefaultDirName={autopf}\JMBA Softwares\DOS Game Launcher
 DefaultGroupName=DOS Game Launcher
-DisableDirPage=yes
+DisableDirPage=no
 DisableProgramGroupPage=yes
-OutputDir=C:\Users\Phobos\Desktop
-OutputBaseFilename=DGL_Setup_2.3
-SetupIconFile=E:\GitHUB\DOS-Game_Launcher\DEV\update\launcher_icon.ico
+OutputDir=D:\
+OutputBaseFilename=DGL_Setup_3.0
+SetupIconFile=D:\GitHUB\DOS-Game_Launcher\DEV\launcher_icon.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -34,9 +34,9 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 Source: "\\server\server\Phobos\Setup\DOS Game Launcher\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "dos.ini,*.lnk,*.iss,*.bat,*.zds,*.scr,DOS\CONSTRUCTOR\SAVEGAME\*,DOS\BLOOD\*,DOS\CONSTRUCTOR\*,DOS\DOOM\*,DOS\DOOM2\*,DOS\DUKE3D\*,DOS\HERETIC\*,DOS\HEXEN\*,DOS\QUAKE\*,DOS\ROTT\*,DOS\SW\*,DOS\WAR2\*,DOS\WOLF3D\*"
 
 [Icons]
-Name: "{group}\DOS Game Launcher"; Filename: "{app}\launcher.exe"; IconFilename: "{app}\CONFIG\bin\launcher_icon.ico"
-Name: "{commondesktop}\DOS Game Launcher"; Filename: "{app}\launcher.exe"; Tasks: desktopicon; IconFilename: "{app}\CONFIG\bin\launcher_icon.ico"
-Name: "{group}\Uninstall"; Filename: "{uninstallexe}"; IconFilename: "{app}\CONFIG\bin\check_icon.ico"
+Name: "{group}\DOS Game Launcher"; Filename: "{app}\DOS_GAMES.exe"; IconFilename: "{app}\CONFIG\bin\check_icon.ico"
+Name: "{commondesktop}\DOS Game Launcher"; Filename: "{app}\DOS_GAMES.exe"; Tasks: desktopicon; IconFilename: "{app}\CONFIG\bin\check_icon.ico"
+Name: "{group}\Uninstall"; Filename: "{uninstallexe}"; IconFilename: "{app}\CONFIG\bin\uninstall.ico"
 
 [Run]
-Filename: "{app}\launcher.exe"; Description: "{cm:LaunchProgram,DOS Game Launcher}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\DOS_GAMES.exe"; Description: "{cm:LaunchProgram,DOS Game Launcher}"; Flags: nowait postinstall skipifsilent

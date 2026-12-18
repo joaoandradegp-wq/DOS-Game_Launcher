@@ -143,6 +143,19 @@ begin
  36: Result:='FORÇA';
  37: Result:='© 2026 JMBA Softwares. Todos os direitos reservados.';
  38: Result:='INICIANDO';
+ {ATUALIZACAO TEXTOS - 01/02}
+ 39: Result:='ATUALIZANDO';
+ 40: Result:='Conectando...';
+ 41: Result:='Baixando atualização... %d%%  (%.1f / %.1f MB)';
+ 42: Result:='Baixando atualização... %.1f MB';
+ 43: Result:='Não foi possível verificar se há atualização.'+#13+#10+'Verifique sua conexão com a internet.';
+ 44: Result:='Há uma nova versão do DOS Game Launcher disponível.'+#13+#10+#13+#10+
+             'Versão atual: %s'+#13+#10+
+             'Nova versão: %s'+#13+#10+#13+#10+
+             'Clique em OK para atualizar agora ou em Cancelar para fechar o programa.';
+ 45: Result:='Atualização';
+ 46: Result:='Não foi possível baixar a atualização.'+#13+#10+'Verifique sua conexão e tente novamente.';
+ 47: Result:='Não foi possível abrir o instalador:';
  end;
 
 end
@@ -238,6 +251,19 @@ begin
  36: Result:='STRENGTH';
  37: Result:='© 2026 JMBA Softwares. All rights reserved.';
  38: Result:='STARTING';
+ {ATUALIZACAO TEXTOS - 02/02}
+ 39: Result:='UPDATING';
+ 40: Result:='Connecting...';
+ 41: Result:='Downloading update... %d%%  (%.1f / %.1f MB)';
+ 42: Result:='Downloading update... %.1f MB';
+ 43: Result:='Could not check for updates.'+#13+#10+'Please check your internet connection.';
+ 44: Result:='A new version of DOS Game Launcher is available.'+#13+#10+#13+#10+
+             'Current version: %s'+#13+#10+
+             'New version: %s'+#13+#10+#13+#10+
+             'Click OK to update now or Cancel to close the program.';
+ 45: Result:='Update';
+ 46: Result:='Could not download the update.'+#13+#10+'Please check your connection and try again.';
+ 47: Result:='Could not open the installer:';
  end;
 
 end;

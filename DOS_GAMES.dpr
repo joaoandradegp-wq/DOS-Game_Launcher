@@ -5,6 +5,7 @@ program dos_games;
 uses
   Forms,
   Windows,
+  ShellAPI,
   SysUtils,
   Classes,
   Unit1 in 'Unit1.pas' {Form1_DGL},
@@ -25,7 +26,8 @@ uses
   PastaMonitor in 'PastaMonitor.pas',
   Vcl.Themes,
   Vcl.Styles,
-  BotaoSteam in 'BotaoSteam.pas';
+  BotaoSteam in 'BotaoSteam.pas',
+  Atualizador in 'Atualizador.pas';
 
 {$R *.res}
 
@@ -62,7 +64,35 @@ begin
   end;
 end;
 
+
+{ADMIN PRIMEIRA EXECUCAO - 02/03}
+function IsUserAnAdmin: BOOL; stdcall; external 'shell32.dll' name 'IsUserAnAdmin';
+
+{ Substitui o antigo launcher.py: se o dos.ini ainda nao existe (primeira
+  execucao) e o programa nao esta como administrador, reabre a si mesmo
+  pedindo elevacao (UAC) e fecha esta instancia. Se o usuario negar o UAC,
+  o programa segue abrindo normalmente. }
+procedure ElevarSePrimeiraExecucao;
+var
+  Params: string;
+  I: Integer;
 begin
+  if FileExists(ExtractFilePath(ParamStr(0)) + 'dos.ini') or IsUserAnAdmin then
+    Exit;
+
+  Params := '';
+  for I := 1 to ParamCount do
+    Params := Params + ' "' + ParamStr(I) + '"';
+
+  if ShellExecute(0, 'runas', PChar(ParamStr(0)), PChar(Trim(Params)),
+       PChar(ExtractFilePath(ParamStr(0))), SW_SHOWNORMAL) > 32 then
+    Halt;
+end;
+
+begin
+  {ADMIN PRIMEIRA EXECUCAO - 03/03}
+  ElevarSePrimeiraExecucao;
+
   {FONTES - 03/03}
   CarregarFontes;
 
@@ -92,8 +122,9 @@ begin
     Form5_Splash.Free;
   end;
 
-   if ParamStr(1) <> 'phobos' then
-   Halt;
+  {ATUALIZACAO - 02/02}
+  if not VerificarAtualizacao(DGL_VERSAO) then
+    Exit;
 
  Application.CreateForm(TForm1_DGL, Form1_DGL);
   Application.Run;
