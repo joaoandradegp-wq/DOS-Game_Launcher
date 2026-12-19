@@ -87,10 +87,10 @@ object Form4_Select: TForm4_Select
     Margins.Bottom = 9
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
-    Font.Height = -32
-    Font.Name = 'Segoe UI'
+    Font.Height = -36
+    Font.Name = 'Calibri'
     Font.Style = []
-    ItemHeight = 45
+    ItemHeight = 44
     ParentFont = False
     TabOrder = 1
     OnClick = ListBox_CapituloClick
@@ -106,10 +106,10 @@ object Form4_Select: TForm4_Select
     Margins.Bottom = 9
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
-    Font.Height = -32
-    Font.Name = 'Segoe UI'
+    Font.Height = -36
+    Font.Name = 'Calibri'
     Font.Style = []
-    ItemHeight = 45
+    ItemHeight = 44
     ParentFont = False
     TabOrder = 0
     OnClick = ListBox_EpisodioClick
