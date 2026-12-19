@@ -27,7 +27,8 @@ uses
   Vcl.Themes,
   Vcl.Styles,
   BotaoSteam in 'BotaoSteam.pas',
-  Atualizador in 'Atualizador.pas';
+  Atualizador in 'Atualizador.pas',
+  Imagens in 'Imagens.pas';
 
 {$R *.res}
 
@@ -41,7 +42,6 @@ var
 //------------------------------------------------------
 DGL_EXE,
 DGL_RAIZ:String;
-T: UInt64;
 //------------------------------------------------------
 
 {FONTES - 02/03}
@@ -106,27 +106,31 @@ begin
 
   Lang_Load;
 
-  Form5_Splash := TForm5_Splash.Create(nil);
-  try
-    Form5_Splash.Show;
-    Form5_Splash.Update;
-    T := GetTickCount64;
-
-      while GetTickCount64 - T < 3000 do
-      begin
-      Application.ProcessMessages;
-      Sleep(10);
-      end;
-
-  finally
-    Form5_Splash.Free;
-  end;
-
   {ATUALIZACAO - 02/02}
   if not VerificarAtualizacao(DGL_VERSAO) then
     Exit;
 
- Application.CreateForm(TForm1_DGL, Form1_DGL);
+  {SPLASH - 03/04}
+  Form5_Splash := TForm5_Splash.Create(nil);
+  try
+    Form5_Splash.Show;
+    Form5_Splash.Update;
+    GProgressoImagens := Form5_Splash.Progresso;
+
+    {IMAGENS EXTERNAS - 07/07}
+    CarregarImagens;
+
+    Application.CreateForm(TForm1_DGL, Form1_DGL);
+
+    {CACHE IMAGENS FINAIS}
+    PreRenderizarImagens;
+  finally
+    {SPLASH - 04/04}
+    GProgressoImagens := nil;
+    Form5_Splash.Free;
+    Form5_Splash := nil;
+  end;
+
   Application.Run;
 
 end.

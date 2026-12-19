@@ -19,6 +19,8 @@ type
     procedure AjustarFonteLabel;
   public
     procedure AjustarTamanho;
+    {SPLASH - 01/04}
+    procedure Progresso(Atual, Total: Integer);
   end;
 
 var
@@ -29,6 +31,12 @@ implementation
 uses Unit1, Language;
 
 {$R *.dfm}
+
+{SPLASH - 02/04}
+procedure TForm5_Splash.Progresso(Atual, Total: Integer);
+begin
+Application.ProcessMessages;   // mantem o TActivityIndicator girando durante a carga
+end;
 
 procedure TForm5_Splash.AjustarFonteLabel;
 const
@@ -110,8 +118,6 @@ Form5_Splash := nil;
 end;
 
 procedure TForm5_Splash.FormCreate(Sender: TObject);
-var
-Exe: string;
 begin
 AjustarTamanho;
 AjustarFonteLabel;
@@ -134,11 +140,6 @@ FIndicator.Left := (ClientWidth - FIndicator.Width) div 2;
 
 FIndicator.Top := Label1.Top - FIndicator.Height - Round(ClientHeight * 0.13);
 FIndicator.Animate := True;
-
-Exe := ExtractFilePath(ParamStr(0)) + 'check_update.exe';
-
-  if FileExists(Exe) then
-  ShellExecute(0, 'open', PChar(Exe), PChar(DGL_VERSAO_Global), nil, SW_HIDE);
 
 end;
 

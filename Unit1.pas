@@ -88,6 +88,8 @@ type
     popup_commit: TMenuItem;
     Label_QuakeServer: TLabel;
     img_fundo: TImage;
+    img_game: TImage;
+    gif_dos: TLabel;
     GroupIP: TGroupBox;
     Label1: TLabel;
     Label2: TLabel;
@@ -112,12 +114,6 @@ type
     cont_player: TEdit;
     combo_color: TComboBox;
     combo_doom: TComboBox;
-    VirtualImageList1: TVirtualImageList;
-    ImageCollection1: TImageCollection;
-    ImageCollection2: TImageCollection;
-    VirtualImageList2: TVirtualImageList;
-    img_game: TImage;
-    gif_dos: TLabel;
     Timer1: TTimer;
     Timer2: TTimer;
     RxCheckListBox1: TCheckListBox;

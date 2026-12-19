@@ -895,7 +895,10 @@ btn_aplicar.Enabled:=False;
  SIGIL_State:=False;
 
    case ListBox_Episodio.ItemIndex of
-   3: MostrarLogo('03W');
+   3: begin
+      MostrarLogo('03W');
+      SIGIL_State:=True;   // Thy Flesh Consumed usa o mesmo doom.wad
+      end;
    4: begin
       MostrarLogo('03A');
       SIGIL_State:=SIGIL_DLC_Exists(1);

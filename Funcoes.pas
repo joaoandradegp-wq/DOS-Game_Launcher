@@ -71,6 +71,7 @@ const
 procedure MostrarLogo(const Nome: string);
 procedure MostrarFundo(const Nome: string);
 procedure MostrarStatus(const Indice: Integer);
+procedure PreRenderizarImagens;
 //----------------------------------------------------------------------
 procedure ResetarBotoes;
 procedure ResetarBotoesInterno;
@@ -122,10 +123,14 @@ function  Config_Tela(On_Off:Boolean):Boolean;
 
 implementation
 
-uses DOSBOX_Bind_FPS, Quake_Bind, UIUtils;
+{IMAGENS EXTERNAS - 03/07}
+uses DOSBOX_Bind_FPS, Quake_Bind, UIUtils, Imagens;
 
 var
 FundoAtual_Local,LogoAtual_Local:String;
+
+{CACHE IMAGENS FINAIS}
+CacheFinal: TStringList = nil;
 
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
@@ -193,12 +198,42 @@ Bmp:=Form1_DGL.ImageCollection3.GetBitmap(Indice,LW,LH);
 end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
+{IMAGENS EXTERNAS - 04/07}
+function CacheGet(const Chave: string): TBitmap;
+var
+i: Integer;
+begin
+Result:=nil;
+
+  if CacheFinal = nil then
+  Exit;
+
+i:=CacheFinal.IndexOf(Chave);
+
+  if i >= 0 then
+  Result:=TBitmap(CacheFinal.Objects[i]);
+end;
+//----------------------------------------------------------------------
+procedure CachePut(const Chave: string; Bmp: TBitmap);
+begin
+  if CacheFinal = nil then
+  begin
+  CacheFinal:=TStringList.Create;
+  CacheFinal.OwnsObjects:=True;
+  CacheFinal.CaseSensitive:=False;
+  end;
+
+CacheFinal.AddObject(Chave, Bmp);
+end;
+//----------------------------------------------------------------------
 procedure MostrarFundo(const Nome: string);
 var
-i, Indice, PPI: Integer;
+i, PPI: Integer;
 Nm: string;
 L, T, W, H: Integer;
-Bmp, Final: TBitmap;
+Final: TBitmap;
+Wic: TWICImage;
+Chave: string;
 Achou: Boolean;
 begin
 Nm := Nome;
@@ -226,55 +261,54 @@ L := 0; T := 0; W := 0; H := 0;
   if not Achou then
   Exit;
 
-Indice := Form1_DGL.ImageCollection1.GetIndexByName(Nome);
+Wic := ObterFundo(Nome);   // do cache: NÃO liberar
 
-  if Indice < 0 then
+  if Wic = nil then
   Exit;
 
-  Bmp := Form1_DGL.ImageCollection1.GetBitmap(Indice, W, H);
-  try
-    Final := TBitmap.Create;
-    try
-      Final.PixelFormat := pf24bit;
-      Final.SetSize(Bmp.Width, Bmp.Height);
-      Final.Canvas.Brush.Color := Form1_DGL.Color;
-      Final.Canvas.FillRect(Rect(0, 0, Final.Width, Final.Height));
+Chave := 'F|' + Nome + '|' + IntToStr(W) + 'x' + IntToStr(H);
+Final := CacheGet(Chave);
 
-      Bmp.AlphaFormat := afPremultiplied;
-      Final.Canvas.Draw(0, 0, Bmp);
+  if Final = nil then
+  begin
+  Final := TBitmap.Create;
+  Final.PixelFormat := pf24bit;
+  Final.SetSize(W, H);
+  Final.Canvas.Brush.Color := Form1_DGL.Color;
+  Final.Canvas.FillRect(Rect(0, 0, W, H));
+  Final.Canvas.StretchDraw(Rect(0, 0, W, H), Wic);
+  CachePut(Chave, Final);   // o cache passa a ser dono: NAO liberar
+  end;
 
-      with Form1_DGL.img_fundo do
-      begin
-        AutoSize     := False;
-        Stretch      := True;
-        Proportional := False;
-        Transparent  := False;
+  with Form1_DGL.img_fundo do
+  begin
+  AutoSize     := False;
+  Stretch      := True;
+  Proportional := False;
+  Transparent  := False;
 
-        Visible := False;
-        SetBounds(L, T, W, H);
-        Picture.Assign(Final);
-        SendToBack;
-        Visible := True;
-      end;
-    finally
-      Final.Free;
-    end;
-  finally
-    Bmp.Free;
+  Visible := False;
+  SetBounds(L, T, W, H);
+  Picture.Assign(Final);
+  SendToBack;
+  Visible := True;
   end;
 
 end;
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
+{IMAGENS EXTERNAS - 05/07}
 procedure MostrarLogo(const Nome: string);
 var
-Indice, W, H, LW, LH, SrcW, SrcH: Integer;
-Bmp, Final: TBitmap;
+W, H, LW, LH, SrcW, SrcH: Integer;
+Final: TBitmap;
+Wic: TWICImage;
+Chave: string;
 begin
 
-Indice:=Form1_DGL.ImageCollection2.GetIndexByName(Nome);
+Wic:=ObterCapa(Nome);   // do cache: NÃO liberar
 
-   if Indice < 0 then
+   if Wic = nil then
    begin
    Form1_DGL.img_game.Picture:=Nil;
    Exit;
@@ -283,8 +317,8 @@ Indice:=Form1_DGL.ImageCollection2.GetIndexByName(Nome);
 W:=Form1_DGL.img_game.Width;
 H:=Form1_DGL.img_game.Height;
 
-SrcW:=Form1_DGL.ImageCollection2.Images[Indice].SourceImages[0].Image.Width;
-SrcH:=Form1_DGL.ImageCollection2.Images[Indice].SourceImages[0].Image.Height;
+SrcW:=Wic.Width;
+SrcH:=Wic.Height;
 
    if (W <= 0) or (H <= 0) or (SrcW <= 0) or (SrcH <= 0) then
    Exit;
@@ -300,35 +334,59 @@ SrcH:=Form1_DGL.ImageCollection2.Images[Indice].SourceImages[0].Image.Height;
    LH:=Round(W * SrcH / SrcW);
    end;
 
-Bmp:=Form1_DGL.ImageCollection2.GetBitmap(Indice,LW,LH);
-  try
+Chave:='L|' + Nome + '|' + IntToStr(W) + 'x' + IntToStr(H);
+Final:=CacheGet(Chave);
+
+  if Final = nil then
+  begin
   Final:=TBitmap.Create;
-    try
-    Final.PixelFormat:=pf24bit;
-    Final.SetSize(W,H);
-    Final.Canvas.Brush.Color:=clBlack;
-    Final.Canvas.FillRect(Rect(0,0,W,H));
+  Final.PixelFormat:=pf24bit;
+  Final.SetSize(W,H);
+  Final.Canvas.Brush.Color:=clBlack;
+  Final.Canvas.FillRect(Rect(0,0,W,H));
+  Final.Canvas.StretchDraw(Rect((W-LW) div 2,(H-LH) div 2,(W-LW) div 2+LW,(H-LH) div 2+LH),Wic);
+  CachePut(Chave, Final);   // o cache passa a ser dono: NAO liberar
+  end;
 
-    Bmp.AlphaFormat:=afPremultiplied;
-    Final.Canvas.Draw((W-LW) div 2,(H-LH) div 2,Bmp);
-
-    with Form1_DGL.img_game do
-    begin
-    AutoSize    :=False;
-    Stretch     :=False;
-    Proportional:=False;
-    Center      :=False;
-    Transparent :=False;
-    Picture.Assign(Final);
-    end;
-    finally
-    Final.Free;
-    end;
-  finally
-  Bmp.Free;
+  with Form1_DGL.img_game do
+  begin
+  AutoSize    :=False;
+  Stretch     :=False;
+  Proportional:=False;
+  Center      :=False;
+  Transparent :=False;
+  Picture.Assign(Final);
   end;
 
 end;
+//----------------------------------------------------------------------
+//----------------------------------------------------------------------
+procedure PreRenderizarImagens;
+const
+Variantes: array[0..8] of string =
+  ('01A','01B','03A','03B','03W','05A','08S','10A','10B');
+var
+i: Integer;
+begin
+  for i:=1 to 12 do
+  begin
+  MostrarLogo (Array_Games[i][1]);
+  MostrarFundo(Marcas[i]);
+  Application.ProcessMessages;   // mantem a animacao da splash girando
+  end;
+
+  {LOGOS ALTERNATIVOS - DLC, SIGIL, QUAKE SERVER ETC.}
+  for i:=Low(Variantes) to High(Variantes) do
+  begin
+  MostrarLogo(Variantes[i]);
+  Application.ProcessMessages;
+  end;
+
+MostrarFundo('08S');
+MostrarFundo('default');
+Form1_DGL.img_game.Picture:=Nil;
+end;
+
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
 procedure ResetarBotoes;
@@ -1939,6 +1997,11 @@ if aExt <> '' then
 end;
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
+initialization
+
+finalization
+CacheFinal.Free;
+
 end.
 
 
