@@ -277,8 +277,8 @@ ReplaceLinePrefix(L,'prebuffer=','prebuffer=20');
       L.Add('mount d "'+ExtractFilePath(Application.ExeName)+Array_Games[id][3]+'" -t cdrom');
 
       {CONSTRUCTOR}
-      if FileExists(CaminhoJogo+'const.gog') then
-      L.Add('imgmount d "const.gog" -t iso -fs iso');
+      if FileExists(CaminhoJogo+'CONSTRUCTR1.iso') then
+      L.Add('imgmount d "CONSTRUCTR1.iso" -t iso -fs iso');
 
     L.Add('c:');
 
