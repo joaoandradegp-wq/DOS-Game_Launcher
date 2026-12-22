@@ -1,0 +1,88 @@
+{
+  "jogos": [
+    {
+      "id": "01",
+      "nome": "Blood",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    },
+    {
+      "id": "02",
+      "nome": "Constructor",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    },
+    {
+      "id": "03",
+      "nome": "Doom",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    },
+    {
+      "id": "04",
+      "nome": "Doom II",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    },
+    {
+      "id": "05",
+      "nome": "Duke Nukem 3D",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    },
+    {
+      "id": "06",
+      "nome": "Heretic",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    },
+    {
+      "id": "07",
+      "nome": "HeXen",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    },
+    {
+      "id": "08",
+      "nome": "Quake",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    },
+    {
+      "id": "09",
+      "nome": "Rise of the Triad",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    },
+    {
+      "id": "10",
+      "nome": "Shadow Warrior",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    },
+    {
+      "id": "11",
+      "nome": "Warcraft II",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    },
+    {
+      "id": "12",
+      "nome": "Wolfenstein 3D",
+      "versao": "1.0",
+      "url": "",
+      "backup": ""
+    }
+  ]
+}
