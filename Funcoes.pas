@@ -124,7 +124,7 @@ function  Config_Tela(On_Off:Boolean):Boolean;
 implementation
 
 {IMAGENS EXTERNAS - 03/07}
-uses DOSBOX_Bind_FPS, Quake_Bind, UIUtils, Imagens;
+uses DOSBOX_Bind_FPS, Quake_Bind, UIUtils, Imagens, Instalador;
 
 var
 FundoAtual_Local,LogoAtual_Local:String;
@@ -1583,8 +1583,11 @@ ZDOOM_INI: TMemIniFile;
 i:Integer;
 Arquivo_Blood_Default,Arquivo_Blood_Atual: File of Byte;
 begin
+if Instalando then
+Exit;
+
 //-------------------------------------------------------------------------
-Game_Existe:=Form1_DGL.RxCheckListBox1.ItemEnabled[id-1];
+Game_Existe:=JogoInstalado(id);
 //-------------------------------------------------------------------------
 
 BeginUIUpdate(Form1_DGL);
@@ -1599,8 +1602,9 @@ ResetarBotoesInterno;
  begin
  SetVisible(Form1_DGL.gif_dos, True);
  //----------------------------------------
- Form1_DGL.img_game.Picture:=nil;
- MostrarFundo('default');
+ SetVisible(Form1_DGL.gif_dos, False);
+ MostrarLogo (Array_Games[id][1]);
+ MostrarFundo(Marcas[id]);
  //----------------------------------------
  HabilitaPlayer(False);
  SetVisible(Form1_DGL.combo_color, False);
@@ -1969,6 +1973,7 @@ ResetarBotoesInterno;
      end; //END - CASE
    end; //END - SINGLE PLAYER
  end; //END - Game_Existe = False
+AtualizarBotaoJogo(id);
 //---------------------------------------------------
 
 //----------------------------------------------------------

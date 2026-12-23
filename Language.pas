@@ -17,7 +17,7 @@ procedure Lang_Apply(NewLang:Integer);
 
 implementation
 
-uses Unit1, MAP_Select, QUAKE_NameFun;   {IDIOMA DO WINDOWS - 03/05}
+uses Unit1, MAP_Select, QUAKE_NameFun, Instalador;   {IDIOMA DO WINDOWS - 03/05}
 
 //------------------------------------------------------------------------------
 // Retorna o codigo ISO 639-1 do idioma do usuario no Windows ('pt', 'en', ...)
@@ -156,6 +156,17 @@ begin
  45: Result:='Atualização';
  46: Result:='Não foi possível baixar a atualização.'+#13+#10+'Verifique sua conexão e tente novamente.';
  47: Result:='Não foi possível abrir o instalador:';
+ 48: Result:='INSTALAR';
+ 49: Result:='ATUALIZAR';
+ 50: Result:='BAIXANDO';
+ 51: Result:='INSTALANDO';
+ 52: Result:='Não foi possível obter a lista de jogos no GitHub.';
+ 53: Result:='Este jogo ainda não tem link de download.';
+ 54: Result:='Falha no download (link principal e backup).';
+ 55: Result:='Falha na instalação:';
+ 56: Result:='O ZIP foi extraído, mas faltam arquivos:';
+ 57: Result:='A atualização apaga a pasta do jogo, incluindo os saves. Continuar?';
+ 58: Result:='Há uma instalação em andamento. Cancelar e sair?';
  end;
 
 end
@@ -264,6 +275,17 @@ begin
  45: Result:='Update';
  46: Result:='Could not download the update.'+#13+#10+'Please check your connection and try again.';
  47: Result:='Could not open the installer:';
+ 48: Result:='INSTALL';
+ 49: Result:='UPDATE';
+ 50: Result:='DOWNLOADING';
+ 51: Result:='INSTALLING';
+ 52: Result:='Could not get the game list from GitHub.';
+ 53: Result:='This game has no download link yet.';
+ 54: Result:='Download failed (main and backup links).';
+ 55: Result:='Installation failed:';
+ 56: Result:='The ZIP was extracted, but files are missing:';
+ 57: Result:='Updating deletes the game folder, including saves. Continue?';
+ 58: Result:='An installation is in progress. Cancel and exit?';
  end;
 
 end;
@@ -346,6 +368,7 @@ Lang_DGL(0);
   Form1_DGL.btn_start.Caption:=Lang_DGL(14)+Copy(sStart,Length(oStart)+1,MaxInt)
   else
   Form1_DGL.btn_start.Caption:=sStart;
+  AtualizarBotaoJogo(id);
 //-----------------------------------------------------
 {DEATHMATCH - O Lang_DGL(0) VOLTA PARA "COOPERATIVO"}
   if sDM = 'DEATHMATCH' then

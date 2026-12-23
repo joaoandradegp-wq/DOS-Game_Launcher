@@ -1,4 +1,4 @@
-unit BotaoSteam;
+﻿unit BotaoSteam;
 
 { Botão verde estilo Steam (gradiente + ícone de play), extraído do ML Launcher.
   Sem dependências do resto do projeto. }
@@ -11,11 +11,17 @@ uses
   Vcl.Graphics, Vcl.Controls;
 
 type
+  TEstiloBotao = (esJogar, esInstalar, esAtualizar);
+
   {BOTÃO STEAM - 01/04}
   TBotaoSteam = class(TCustomControl)
   private
     FHover: Boolean;
     FDown: Boolean;
+    FEstilo: TEstiloBotao;
+    FProgresso: Integer; // -1 = sem barra; 0..100 = instalando
+    procedure SetEstilo(const Value: TEstiloBotao);
+    procedure SetProgresso(const Value: Integer);
     procedure CMMouseEnter(var Message: TMessage); message CM_MOUSEENTER;
     procedure CMMouseLeave(var Message: TMessage); message CM_MOUSELEAVE;
     procedure CMEnabledChanged(var Message: TMessage); message CM_ENABLEDCHANGED;
@@ -27,6 +33,8 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     property Caption;
+    property Estilo: TEstiloBotao read FEstilo write SetEstilo;
+    property Progresso: Integer read FProgresso write SetProgresso;
     property OnClick;
   end;
 
@@ -42,6 +50,21 @@ begin
   Width := 240;
   Height := 40;
   Font.Name := 'Segoe UI';
+  FProgresso := -1;
+end;
+
+procedure TBotaoSteam.SetEstilo(const Value: TEstiloBotao);
+begin
+  if FEstilo = Value then Exit;
+  FEstilo := Value;
+  Invalidate;
+end;
+
+procedure TBotaoSteam.SetProgresso(const Value: Integer);
+begin
+  if FProgresso = Value then Exit;
+  FProgresso := Value;
+  Invalidate;
 end;
 
 procedure TBotaoSteam.CMMouseEnter(var Message: TMessage);
@@ -108,6 +131,24 @@ begin
   W := Width;
   H := Height;
 
+  if FProgresso >= 0 then
+  begin
+    Canvas.Brush.Style := bsSolid;
+    Canvas.Brush.Color := TColor(RGB(40, 58, 84));
+    Canvas.FillRect(Rect(0, 0, W, H));
+    Canvas.Brush.Color := TColor(RGB(26, 134, 230));
+    Canvas.FillRect(Rect(0, 0, MulDiv(W, FProgresso, 100), H));
+    Canvas.Font.Assign(Font);
+    Canvas.Font.Color := clWhite;
+    Canvas.Font.Height := -Round(H * 0.36);
+    while (Canvas.Font.Height < -9) and (Canvas.TextWidth(Caption) > W - 12) do
+      Canvas.Font.Height := Canvas.Font.Height + 1;
+    Canvas.Brush.Style := bsClear;
+    Canvas.TextOut((W - Canvas.TextWidth(Caption)) div 2,
+                   (H - Canvas.TextHeight(Caption)) div 2, Caption);
+    Exit;
+  end;
+
   // cores do gradiente (esquerda -> direita), como o botão JOGAR da Steam
   if not Enabled then
   begin
@@ -118,7 +159,25 @@ begin
   else
   begin
     CorTexto := clWhite;
-    if FDown then
+    if FEstilo <> esJogar then // azul: instalar / atualizar
+    begin
+      if FDown then
+      begin
+        Esq := TColor(RGB(0, 138, 214));
+        Dir := TColor(RGB(24, 86, 186));
+      end
+      else if FHover then
+      begin
+        Esq := TColor(RGB(36, 196, 255));
+        Dir := TColor(RGB(48, 134, 244));
+      end
+      else
+      begin
+        Esq := TColor(RGB(6, 170, 245));
+        Dir := TColor(RGB(34, 110, 220));
+      end;
+    end
+    else if FDown then
     begin
       Esq := TColor(RGB(52, 160, 38));
       Dir := TColor(RGB(16, 140, 70));
@@ -162,7 +221,16 @@ begin
   Canvas.Brush.Style := bsSolid;
   Canvas.Brush.Color := CorTexto;
   Canvas.Pen.Color := CorTexto;
-  Canvas.Polygon([Point(L, T), Point(L, T + IconH), Point(L + IconW, T + IconH div 2)]);
+  if (FEstilo = esJogar) or (not Enabled) then
+    Canvas.Polygon([Point(L, T), Point(L, T + IconH), Point(L + IconW, T + IconH div 2)])
+  else
+  begin
+    // icone de download: haste, ponta da seta e base
+    Canvas.FillRect(Rect(L + IconW * 3 div 8, T, L + IconW * 5 div 8, T + IconH div 2));
+    Canvas.Polygon([Point(L, T + IconH * 3 div 8), Point(L + IconW, T + IconH * 3 div 8),
+                    Point(L + IconW div 2, T + IconH * 3 div 4)]);
+    Canvas.FillRect(Rect(L, T + IconH - Max(2, IconH div 7), L + IconW, T + IconH));
+  end;
 
   Canvas.Brush.Style := bsClear;
   Canvas.TextOut(L + IconW + Gap, (H - TextH) div 2, Caption);

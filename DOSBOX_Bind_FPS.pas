@@ -1060,8 +1060,8 @@ ReplaceLinePrefix(L,'prebuffer=','prebuffer=20');
       {CD - BLOOD E SHADOW WARRIOR}
       case id of
          1: begin
-              if FileExists(IncludeTrailingPathDelimiter(CaminhoJogo)+'game.ins') then
-              L.Add('imgmount D game.ins -t iso');
+              if FileExists(IncludeTrailingPathDelimiter(CaminhoJogo)+'GAME.DAT') then
+              L.Add('imgmount D GAME.DAT -t iso');
             end;
         10: begin
               if FileExists(IncludeTrailingPathDelimiter(CaminhoJogo)+'GAME.DAT') then

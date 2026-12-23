@@ -190,6 +190,7 @@ type
   Arquivo_DOSBOX_Fisico:TStringList;
   {BOTÃO STEAM - 02/03}
   btn_start: TBotaoSteam;
+  procedure ConfirmaFechar(Sender: TObject; var CanClose: Boolean);
   end;
 
 var
@@ -232,7 +233,7 @@ SW_MouseAnalogY = 52312;
 implementation
 
 uses IniFiles, Funcoes, About, QUAKE_NameFun, Mouse_Sense, Language,
-     NO_DOSBOX_Bind, ZDOOM_Bind, DOSBOX_Bind_FPS, QUAKE_Bind, UIUtils;
+     NO_DOSBOX_Bind, ZDOOM_Bind, DOSBOX_Bind_FPS, QUAKE_Bind, UIUtils, Instalador;
 
 var
 Arquivo_INI:TIniFile;
@@ -334,8 +335,6 @@ Form1_DGL.Caption:=Application.Title;
   Deleta_Lixo(Array_Games[i][3],Array_Games[i][5],Array_Games[i][4]);
   RxCheckListBox1.Items.Add(UpperCase(Array_Games[i][2]));
 
-    if not FileExists(ExtractFilePath(Application.ExeName)+Array_Games[i][3]+Array_Games[i][5]) then
-    RxCheckListBox1.ItemEnabled[i-1]:=False;
 
   end;
 
@@ -443,8 +442,6 @@ MostrarStatus(3);
   for i:=1 to Length(Array_Games) do
   begin
   RxCheckListBox1.Items.Add(Array_Games[i][1]+' ; '+Array_Games[i][3]+' ; '+Array_Games[i][4]+' ; '+Array_Games[i][5]+' ; '+Array_Games[i][6]);
-    if not FileExists(ExtractFilePath(Application.ExeName)+Array_Games[i][3]+Array_Games[i][5]) then
-    RxCheckListBox1.ItemEnabled[i-1]:=False;
   end;
 //------------------------------------------------------------------------------------------------
 end
@@ -456,8 +453,6 @@ begin
   for i:=1 to Length(Array_Games) do
   begin
   RxCheckListBox1.Items.Add(UpperCase(Array_Games[i][2]));
-    if not FileExists(ExtractFilePath(Application.ExeName)+Array_Games[i][3]+Array_Games[i][5]) then
-    RxCheckListBox1.ItemEnabled[i-1] := False;
   end;
 //------------------------------------------------------------------------------------------------
 end;
@@ -480,8 +475,6 @@ Sel:=RxCheckListBox1.ItemIndex;
   if Sel < 0 then
   Exit;
 
-  if not RxCheckListBox1.ItemEnabled[Sel] then
-  Exit;
 
   {CHECKLIST SEM FLICKER - 01/02}
   if (Sel+1 = id) and RxCheckListBox1.Checked[Sel] then
@@ -499,7 +492,7 @@ procedure TForm1_DGL.RxCheckListBox1DblClick(Sender: TObject);
 begin
 
   if (RxCheckListBox1.ItemIndex >= 0) and
-      RxCheckListBox1.ItemEnabled[RxCheckListBox1.ItemIndex] and
+      (btn_start.Estilo = esJogar) and
       btn_start.Enabled and (Menu_Debug.Checked = False) then
   btn_startClick(Sender);
 
@@ -779,6 +772,8 @@ btn_start.SetBounds(MulDiv(215, CurrentPPI, 96), MulDiv(390, CurrentPPI, 96),
                     MulDiv(185, CurrentPPI, 96), MulDiv(32, CurrentPPI, 96));
 btn_start.Enabled := False;
 btn_start.OnClick := btn_startClick;
+OnCloseQuery := ConfirmaFechar;
+CarregarVersoes;
 
 Lang_DGL(0);
 DoubleBuffered := True;
@@ -865,7 +860,7 @@ Try
      end;
      end;
 
-     if RxCheckListBox1.ItemEnabled[i] then
+     if JogoInstalado(id) then
      PopupMenu1.Popup(p.X,p.Y); //MOSTRA O POPUP
 
    end;
@@ -1101,6 +1096,15 @@ end;
 
 procedure TForm1_DGL.btn_startClick(Sender: TObject);
 begin
+  if Instalando then
+  Exit;
+
+  if btn_start.Estilo <> esJogar then
+  begin
+  IniciarInstalacao(id);
+  Exit;
+  end;
+
 Config_Game_Global:=Caminho_Global+Array_Games[id][6];
 VarParametro_Global:='';
 Fecha_ESC:=False;
@@ -1282,6 +1286,12 @@ begin
 Lang_Apply(2);
 end;
 
+procedure TForm1_DGL.ConfirmaFechar(Sender: TObject; var CanClose: Boolean);
+begin
+CanClose:=not Instalando;
+
+  if Instalando and (MessageBox(Handle,PChar(Lang_DGL(58)),PChar(Application.Title),MB_ICONQUESTION+MB_YESNO) = IDYES) then
+  CancelarInstalacao(True);
+end;
+
 end.
-
-

@@ -108,6 +108,7 @@
         <Icon_MainIcon>CONFIG\png\art\icon_ICO.ico</Icon_MainIcon>
         <UWP_DelphiLogo44>CONFIG\png\art\icon_PNG.png</UWP_DelphiLogo44>
         <UWP_DelphiLogo150>CONFIG\png\art\icon_PNG.png</UWP_DelphiLogo150>
+        <DCC_ExeOutput>\\server\server\Deimos\DOS Game Launcher</DCC_ExeOutput>
     </PropertyGroup>
     <ItemGroup>
         <DelphiCompile Include="$(MainSource)">
@@ -148,6 +149,7 @@
         <DCCReference Include="BotaoSteam.pas"/>
         <DCCReference Include="Atualizador.pas"/>
         <DCCReference Include="Imagens.pas"/>
+        <DCCReference Include="Instalador.pas"/>
         <RcItem Include="CONFIG\font\Retro Gaming.ttf">
             <ResourceType>RCDATA</ResourceType>
             <ResourceId>RETRO_FONT</ResourceId>

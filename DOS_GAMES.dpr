@@ -28,7 +28,8 @@ uses
   Vcl.Styles,
   BotaoSteam in 'BotaoSteam.pas',
   Atualizador in 'Atualizador.pas',
-  Imagens in 'Imagens.pas';
+  Imagens in 'Imagens.pas',
+  Instalador in 'Instalador.pas';
 
 {$R *.res}
 
@@ -121,8 +122,7 @@ begin
     CarregarImagens;
 
     Application.CreateForm(TForm1_DGL, Form1_DGL);
-
-    {CACHE IMAGENS FINAIS}
+  {CACHE IMAGENS FINAIS}
     PreRenderizarImagens;
   finally
     {SPLASH - 04/04}
