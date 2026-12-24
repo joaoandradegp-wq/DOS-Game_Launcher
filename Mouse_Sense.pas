@@ -81,7 +81,7 @@ end;
 
 procedure TForm6_Mouse.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-Form1_DGL.RxCheckListBox1.SetFocus;
+Form1_DGL.lvJogos.SetFocus;
 Form1_DGL.RxSense.State:=tssOff;
 Form6_Mouse.Release;
 Form6_Mouse:=Nil;

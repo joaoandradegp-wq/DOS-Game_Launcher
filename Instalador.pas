@@ -261,7 +261,7 @@ end;
 
 procedure TravarTela(Travar: Boolean);
 begin
-  Form1_DGL.RxCheckListBox1.Enabled := not Travar;
+  Form1_DGL.lvJogos.Enabled := not Travar;
   Form1_DGL.Menu_Debug.Enabled := not Travar;
   Form1_DGL.Menu_Idioma.Enabled := not Travar;
 end;

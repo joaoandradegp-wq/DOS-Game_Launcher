@@ -1048,7 +1048,7 @@ CoolStuff_Global:='';
      SetEnabled(Form1_DGL.Label3, False);
      //--------------------------------------------
      SetEnabled(Form1_DGL.btn_start, True);
-     Form1_DGL.RxCheckListBox1.SetFocus;
+     Form1_DGL.lvJogos.SetFocus;
      //--------------------------------------------
      end;
   {SERVIDOR}

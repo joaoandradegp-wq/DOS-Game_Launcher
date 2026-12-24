@@ -3,7 +3,7 @@ unit Unit1;
 interface
 
 uses
-  Windows, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, Menus,
+  Windows, Messages, System.Types, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, Menus,
   StdCtrls, ComCtrls, ExtCtrls, ImgList, ShellAPI,
   Buttons, StrUtils, Vcl.CheckLst, Vcl.VirtualImageList, Vcl.ImageCollection,
   Vcl.BaseImageCollection, System.ImageList, Vcl.Imaging.pngimage, Vcl.WinXCtrls,
@@ -116,7 +116,7 @@ type
     combo_doom: TComboBox;
     Timer1: TTimer;
     Timer2: TTimer;
-    RxCheckListBox1: TCheckListBox;
+    lvJogos: TListView;
     gif_texto: TLabel;
     ImageCollection3: TImageCollection;
     Refresh_Internet: TButton;
@@ -128,14 +128,17 @@ type
     RxOpcoes: TToggleSwitch;
     RxDM: TToggleSwitch;
     RxQuakeServer: TToggleSwitch;
+    procedure lvJogosSelectItem(Sender: TObject; Item: TListItem; Selected: Boolean);
+    procedure lvJogosDrawItem(Sender: TCustomListView; Item: TListItem;
+      Rect: TRect; State: TOwnerDrawState);
+    procedure lvJogosDblClick(Sender: TObject);
+    procedure lvJogosMouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
     procedure Menu_SairClick(Sender: TObject);
     procedure FormActivate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
-    procedure RxCheckListBox1StateChange(Sender: TObject; Index: Integer);
     procedure Menu_DebugClick(Sender: TObject);
     procedure Menu_SobreClick(Sender: TObject);
-    procedure RxCheckListBox1Click(Sender: TObject);
-    procedure RxCheckListBox1DblClick(Sender: TObject);
     procedure Timer_MonitoraAPPTimer(Sender: TObject);
     procedure FormDblClick(Sender: TObject);
     procedure Menu_FirewallClick(Sender: TObject);
@@ -145,10 +148,7 @@ type
     procedure Idioma_EngClick(Sender: TObject);
     procedure popup_pastaClick(Sender: TObject);
     procedure config_menuClick(Sender: TObject);
-    procedure RxCheckListBox1Exit(Sender: TObject);
     procedure FormCreate(Sender: TObject);
-    procedure RxCheckListBox1MouseDown(Sender: TObject;
-      Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure popup_qwClick(Sender: TObject);
     procedure popup_saClick(Sender: TObject);
     procedure popup_deClick(Sender: TObject);
@@ -185,6 +185,7 @@ type
     procedure RxQuakeServerClick(Sender: TObject);
   private
     { Private declarations }
+    procedure WMMeasureItem(var Msg: TWMMeasureItem); message WM_MEASUREITEM;
   public
     { Public declarations }
   Arquivo_DOSBOX_Fisico:TStringList;
@@ -333,10 +334,13 @@ Form1_DGL.Caption:=Application.Title;
   for i:=1 to Length(Array_Games) do
   begin
   Deleta_Lixo(Array_Games[i][3],Array_Games[i][5],Array_Games[i][4]);
-  RxCheckListBox1.Items.Add(UpperCase(Array_Games[i][2]));
+  lvJogos.Items.Add.Caption := UpperCase(Array_Games[i][2]);
 
 
   end;
+  // coluna = largura visivel (sem barra horizontal)
+  lvJogos.Columns[0].AutoSize := False;
+  lvJogos.Columns[0].Width := lvJogos.ClientWidth;
 
  //---------------------------------------------------------------------------
  {CARREGA DO ARQUIVO .INI O NOME DO JOGADOR SALVO ANTERIORMENTE}
@@ -370,15 +374,44 @@ Arquivo_INI.Free;
 Application.Terminate;
 end;
 
-procedure TForm1_DGL.RxCheckListBox1StateChange(Sender: TObject;
-  Index: Integer);
+procedure TForm1_DGL.lvJogosSelectItem(Sender: TObject; Item: TListItem;
+  Selected: Boolean);
 begin
+  if (not Selected) or (Item = nil) then
+    Exit;
 
-  id:=RxCheckListBox1.ItemIndex+1;
-  //------------------------------
-  Caminho_Global:=ExtractFilePath(Application.ExeName)+Array_Games[id][3];
+  id := Item.Index + 1;
+  Caminho_Global := ExtractFilePath(Application.ExeName) + Array_Games[id][3];
   Funcao_Config_Opcoes;
+end;
 
+procedure TForm1_DGL.lvJogosDrawItem(Sender: TCustomListView; Item: TListItem;
+  Rect: TRect; State: TOwnerDrawState);
+var
+  R: TRect;
+begin
+  with lvJogos.Canvas do
+  begin
+    Font.Assign(lvJogos.Font);
+    if odSelected in State then
+      Brush.Color := TColor(RGB(205, 232, 255))
+    else
+      Brush.Color := lvJogos.Color;
+    FillRect(Rect);
+
+    Font.Color := clWindowText;
+
+    R := Rect;
+    R.Left := R.Left + MulDiv(6, CurrentPPI, 96);
+    R.Right := R.Right - MulDiv(4, CurrentPPI, 96);
+    Brush.Style := bsClear;
+    Windows.DrawText(Handle, PChar(Item.Caption), -1, R,
+      DT_SINGLELINE or DT_VCENTER or DT_END_ELLIPSIS or DT_NOPREFIX);
+    Brush.Style := bsSolid;
+
+    if odFocused in State then
+      Windows.DrawFocusRect(Handle, Rect);
+  end;
 end;
 
 procedure TForm1_DGL.Menu_DebugClick(Sender: TObject);
@@ -387,7 +420,7 @@ i:Integer;
 begin
 MostrarFundo('default');
 //----------------------------------------
-RxCheckListBox1.Clear;
+lvJogos.Items.Clear;
 img_game.Picture.Graphic:=Nil;
 StatusBar1.Panels[1].Text:='';
 IMG_STATUS.Picture:=Nil;
@@ -441,7 +474,7 @@ MostrarStatus(3);
 
   for i:=1 to Length(Array_Games) do
   begin
-  RxCheckListBox1.Items.Add(Array_Games[i][1]+' ; '+Array_Games[i][3]+' ; '+Array_Games[i][4]+' ; '+Array_Games[i][5]+' ; '+Array_Games[i][6]);
+  lvJogos.Items.Add.Caption := Array_Games[i][1]+' ; '+Array_Games[i][3]+' ; '+Array_Games[i][4]+' ; '+Array_Games[i][5]+' ; '+Array_Games[i][6];
   end;
 //------------------------------------------------------------------------------------------------
 end
@@ -452,10 +485,13 @@ begin
 //------------------------------------------------------------------------------------------------
   for i:=1 to Length(Array_Games) do
   begin
-  RxCheckListBox1.Items.Add(UpperCase(Array_Games[i][2]));
+  lvJogos.Items.Add.Caption := UpperCase(Array_Games[i][2]);
   end;
 //------------------------------------------------------------------------------------------------
 end;
+// coluna = largura visivel (sem barra horizontal)
+lvJogos.Columns[0].AutoSize := False;
+lvJogos.Columns[0].Width := lvJogos.ClientWidth;
 
 end;
 
@@ -466,36 +502,12 @@ Form7_About.ShowModal;
 Form7_About.Free;
 end;
 
-procedure TForm1_DGL.RxCheckListBox1Click(Sender: TObject);
-var
-k,Sel:Integer;
+procedure TForm1_DGL.lvJogosDblClick(Sender: TObject);
 begin
-Sel:=RxCheckListBox1.ItemIndex;
-
-  if Sel < 0 then
-  Exit;
-
-
-  {CHECKLIST SEM FLICKER - 01/02}
-  if (Sel+1 = id) and RxCheckListBox1.Checked[Sel] then
-  Exit;
-
-  {CHECKLIST SEM FLICKER - 02/02}
-  for k := 0 to RxCheckListBox1.Items.Count - 1 do
-    if RxCheckListBox1.Checked[k] <> (k = Sel) then
-    RxCheckListBox1.Checked[k]:=(k = Sel);
-
-RxCheckListBox1StateChange(Sender, Sel);
-end;
-
-procedure TForm1_DGL.RxCheckListBox1DblClick(Sender: TObject);
-begin
-
-  if (RxCheckListBox1.ItemIndex >= 0) and
-      (btn_start.Estilo = esJogar) and
-      btn_start.Enabled and (Menu_Debug.Checked = False) then
-  btn_startClick(Sender);
-
+  if (lvJogos.Selected <> nil) and
+     (btn_start.Estilo = esJogar) and
+     btn_start.Enabled and (not Menu_Debug.Checked) then
+    btn_startClick(Sender);
 end;
 
 procedure TForm1_DGL.Timer1Timer(Sender: TObject);
@@ -758,11 +770,6 @@ begin
 ShellExecute(Handle, 'open', PChar(Caminho_Conf), nil, nil, SW_SHOWNORMAL);
 end;
 
-procedure TForm1_DGL.RxCheckListBox1Exit(Sender: TObject);
-begin
-RxCheckListBox1.PopupMenu:=Nil;
-end;
-
 procedure TForm1_DGL.FormCreate(Sender: TObject);
 begin
 {BOTÃO STEAM - 03/03}
@@ -796,82 +803,85 @@ TThread.CreateAnonymousThread(
       IP_Externo_Global:=IP;
       end);
   end).Start;
+
+  {LISTA DE JOGOS}
+  lvJogos.OnSelectItem := lvJogosSelectItem;
+  lvJogos.OnDrawItem := lvJogosDrawItem;
+  lvJogos.OnDblClick := lvJogosDblClick;
+  lvJogos.OnMouseDown := lvJogosMouseDown;
+
+  // forca a lista a pedir novamente a altura da linha
+  lvJogos.Height := lvJogos.Height - 1;
+  lvJogos.Height := lvJogos.Height + 1;
 end;
 
-procedure TForm1_DGL.RxCheckListBox1MouseDown(Sender: TObject;
+procedure TForm1_DGL.WMMeasureItem(var Msg: TWMMeasureItem);
+begin
+  inherited;
+  // 102 = ODT_LISTVIEW: divide a altura da lista entre todos os jogos
+  if Msg.MeasureItemStruct^.CtlType = 102 then
+  begin
+    Msg.MeasureItemStruct^.itemHeight := (lvJogos.Height - 6) div Length(Array_Games);
+    Msg.Result := 1;
+  end;
+end;
+
+procedure TForm1_DGL.lvJogosMouseDown(Sender: TObject;
   Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 var
-i,j:Integer;
-p:TPoint;
+  Item: TListItem;
+  p: TPoint;
 begin
+  if Button <> mbRight then
+    Exit;
 
-   if Button <> mbRight then
-   Exit;
+  Item := lvJogos.GetItemAt(X, Y);
+  if Item = nil then
+    Exit;
 
-BeginUIUpdate(Self);
+  BeginUIUpdate(Self);
+  try
+    Item.Selected := True;   // dispara o lvJogosSelectItem
+    Item.Focused := True;
+    p := lvJogos.ClientToScreen(Point(X, Y));
 
-Try
-//----------------------------------------------------------
+    {QUAKE}
+    case id of
+    1,5,10: begin
+            menu_linha.Visible  :=True;
+            popup_commit.Visible:=True;
+            popup_qsp.Visible   :=False;
+            menu_linha2.Visible :=False;
+            popup_qw.Visible    :=False;
+            popup_sa.Visible    :=False;
+            popup_de.Visible    :=False;
+            end;
+    8: begin
+       menu_linha.Visible  :=True;
+       popup_commit.Visible:=False;
+       popup_qsp.Visible   :=FileExists(Caminho_Global+'quakespasm.exe');
+       menu_linha2.Visible :=popup_qsp.Visible;
+       popup_qw.Visible:=DirectoryExists(Caminho_Global+'qw\');
+       popup_sa.Visible:=DirectoryExists(Caminho_Global+'hipnotic\');
+       popup_de.Visible:=DirectoryExists(Caminho_Global+'rogue\');
+       end;
+    else
+    begin
+    menu_linha.Visible  :=False;
+    popup_commit.Visible:=False;
+    popup_qsp.Visible   :=False;
+    menu_linha2.Visible :=False;
+    popup_qw.Visible    :=False;
+    popup_sa.Visible    :=False;
+    popup_de.Visible    :=False;
+    end;
+    end;
 
- if (Button = mbRight) then
- begin
- p:=Point(X,Y); //PEGA A POSIÇÃO ATUAL DO CURSOR NO LISTBOX
- i:=RxCheckListBox1.ItemAtPos(p,True); //VERIFICA QUAL ITEM ESTÁ NESTA POSIÇÃO
-   //-----------------------------------------------------
-   if i > -1 then //SE EXISTE ITEM NA POSIÇÃO
-   begin
-   RxCheckListBox1.ItemIndex:=i; //SETA O ITEM SELECIONADO
-
-      for j := 0 to RxCheckListBox1.Items.Count - 1 do
-      RxCheckListBox1.Checked[j] := (j = i); //MARCA SÓ O ITEM i
-
-   RxCheckListBox1StateChange(Sender, i);
-   p:=RxCheckListBox1.ClientToScreen(p);
-
-     {QUAKE}
-     case id of
-     1,5,10: begin
-             menu_linha.Visible  :=True;
-             popup_commit.Visible:=True;
-             popup_qsp.Visible   :=False;
-             menu_linha2.Visible :=False;
-             popup_qw.Visible    :=False;
-             popup_sa.Visible    :=False;
-             popup_de.Visible    :=False;
-             end;
-     8: begin
-        menu_linha.Visible  :=True;
-        popup_commit.Visible:=False;
-        popup_qsp.Visible   :=FileExists(Caminho_Global+'quakespasm.exe');
-        menu_linha2.Visible :=popup_qsp.Visible;
-        popup_qw.Visible:=DirectoryExists(Caminho_Global+'qw\');
-        popup_sa.Visible:=DirectoryExists(Caminho_Global+'hipnotic\');
-        popup_de.Visible:=DirectoryExists(Caminho_Global+'rogue\');
-        end;
-     else
-     begin
-     menu_linha.Visible  :=False;
-     popup_commit.Visible:=False;
-     popup_qsp.Visible   :=False;
-     menu_linha2.Visible :=False;
-     popup_qw.Visible    :=False;
-     popup_sa.Visible    :=False;
-     popup_de.Visible    :=False;
-     end;
-     end;
-
-     if JogoInstalado(id) then
-     PopupMenu1.Popup(p.X,p.Y); //MOSTRA O POPUP
-
-   end;
-   //-----------------------------------------------------
- end;
-
-//----------------------------------------------------------
-Finally
-EndUIUpdate(Self);
-end;
-//----------------------------------------------------------
+    if JogoInstalado(id) then
+      PopupMenu1.Popup(p.X, p.Y);
+  finally
+    EndUIUpdate(Self);
+  end;
 end;
 
 procedure TForm1_DGL.popup_qwClick(Sender: TObject);
@@ -940,7 +950,7 @@ end;
 
 procedure TForm1_DGL.combo_colorChange(Sender: TObject);
 begin
-RxCheckListBox1.SetFocus;
+lvJogos.SetFocus;
 end;
 
 procedure TForm1_DGL.combo_doomChange(Sender: TObject);
@@ -960,7 +970,7 @@ begin
      end;
   end;
 
-RxCheckListBox1.SetFocus;
+lvJogos.SetFocus;
 end;
 
 procedure TForm1_DGL.ip_localKeyDown(Sender: TObject; var Key: Word;

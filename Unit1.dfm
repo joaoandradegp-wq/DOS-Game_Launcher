@@ -641,7 +641,7 @@ object Form1_DGL: TForm1_DGL
         'PHOBOS')
     end
   end
-  object RxCheckListBox1: TCheckListBox
+  object lvJogos: TListView
     Left = 30
     Top = 198
     Width = 1359
@@ -650,18 +650,23 @@ object Form1_DGL: TForm1_DGL
     Margins.Top = 9
     Margins.Right = 9
     Margins.Bottom = 9
+    Columns = <
+      item
+        AutoSize = True
+      end>
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
     Font.Height = -33
     Font.Name = 'Segoe UI'
     Font.Style = []
-    ItemHeight = 45
+    HideSelection = False
+    OwnerDraw = True
+    ReadOnly = True
+    RowSelect = True
     ParentFont = False
+    ShowColumnHeaders = False
     TabOrder = 9
-    OnClick = RxCheckListBox1Click
-    OnDblClick = RxCheckListBox1DblClick
-    OnExit = RxCheckListBox1Exit
-    OnMouseDown = RxCheckListBox1MouseDown
+    ViewStyle = vsReport
   end
   object loading_panel: TPanel
     Left = 30
