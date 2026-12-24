@@ -399,7 +399,11 @@ begin
       Brush.Color := lvJogos.Color;
     FillRect(Rect);
 
-    Font.Color := clWindowText;
+    // cinza = jogo nao instalado (continua clicavel)
+    if JogoInstalado(Item.Index + 1) then
+      Font.Color := clWindowText
+    else
+      Font.Color := TColor(RGB(170, 170, 170));
 
     R := Rect;
     R.Left := R.Left + MulDiv(6, CurrentPPI, 96);
@@ -877,11 +881,13 @@ begin
     end;
     end;
 
-    if JogoInstalado(id) then
-      PopupMenu1.Popup(p.X, p.Y);
   finally
     EndUIUpdate(Self);
   end;
+
+  // o menu abre so depois que a tela foi liberada
+  if JogoInstalado(id) then
+    PopupMenu1.Popup(p.X, p.Y);
 end;
 
 procedure TForm1_DGL.popup_qwClick(Sender: TObject);

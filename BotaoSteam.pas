@@ -130,7 +130,10 @@ end;
 
 {BOTÃO STEAM - 03/04}
 procedure TBotaoSteam.Paint;
+const
+  S = 4; // desenha 4x maior e reduz, para suavizar texto e icones
 var
+  Bmp: TBitmap;
   Esq, Dir, CorTexto: TColor;
   X, W, H, IconH, IconW, Gap, TextW, TextH, L, T: Integer;
 
@@ -143,24 +146,30 @@ var
   end;
 
 begin
-  W := Width;
-  H := Height;
+  W := Width * S;
+  H := Height * S;
+
+  Bmp := TBitmap.Create;
+  try
+  Bmp.PixelFormat := pf24bit;
+  Bmp.SetSize(W, H);
 
   if FProgresso >= 0 then
   begin
-    Canvas.Brush.Style := bsSolid;
-    Canvas.Brush.Color := TColor(RGB(40, 58, 84));
-    Canvas.FillRect(Rect(0, 0, W, H));
-    Canvas.Brush.Color := TColor(RGB(26, 134, 230));
-    Canvas.FillRect(Rect(0, 0, MulDiv(W, FProgresso, 100), H));
-    Canvas.Font.Assign(Font);
-    Canvas.Font.Color := clWhite;
-    Canvas.Font.Height := -Round(H * 0.36);
-    while (Canvas.Font.Height < -9) and (Canvas.TextWidth(Caption) > W - 12) do
-      Canvas.Font.Height := Canvas.Font.Height + 1;
-    Canvas.Brush.Style := bsClear;
-    Canvas.TextOut((W - Canvas.TextWidth(Caption)) div 2,
-                   (H - Canvas.TextHeight(Caption)) div 2, Caption);
+    Bmp.Canvas.Brush.Style := bsSolid;
+    Bmp.Canvas.Brush.Color := TColor(RGB(40, 58, 84));
+    Bmp.Canvas.FillRect(Rect(0, 0, W, H));
+    Bmp.Canvas.Brush.Color := TColor(RGB(26, 134, 230));
+    Bmp.Canvas.FillRect(Rect(0, 0, MulDiv(W, FProgresso, 100), H));
+    Bmp.Canvas.Font.Assign(Font);
+    Bmp.Canvas.Font.Quality := fqAntialiased;
+    Bmp.Canvas.Font.Color := clWhite;
+    Bmp.Canvas.Font.Height := -Round(H * 0.36);
+    while (Bmp.Canvas.Font.Height < -9 * S) and (Bmp.Canvas.TextWidth(Caption) > W - 12 * S) do
+      Bmp.Canvas.Font.Height := Bmp.Canvas.Font.Height + 1;
+    Bmp.Canvas.Brush.Style := bsClear;
+    Bmp.Canvas.TextOut((W - Bmp.Canvas.TextWidth(Caption)) div 2,
+                   (H - Bmp.Canvas.TextHeight(Caption)) div 2, Caption);
     Exit;
   end;
 
@@ -211,8 +220,8 @@ begin
 
   for X := 0 to W - 1 do
   begin
-    Canvas.Brush.Color := Mistura(Esq, Dir, X, Max(W - 1, 1));
-    Canvas.FillRect(Rect(X, 0, X + 1, H));
+    Bmp.Canvas.Brush.Color := Mistura(Esq, Dir, X, Max(W - 1, 1));
+    Bmp.Canvas.FillRect(Rect(X, 0, X + 1, H));
   end;
 
   IconH := Round(H * 0.34);
@@ -221,34 +230,43 @@ begin
 
   // diminui a fonte até o ícone + texto caberem no botão
   // altura da fonte em pixels proporcional à altura do botão (que já vem escalada pelo DPI)
-  Canvas.Font.Assign(Font);
-  Canvas.Font.Color := CorTexto;
-  Canvas.Font.Height := -Round(H * 0.38);
-  while (Canvas.Font.Height < -9) and
-        (IconW + Gap + Canvas.TextWidth(Caption) > W - 16) do
-    Canvas.Font.Height := Canvas.Font.Height + 1;
-  TextW := Canvas.TextWidth(Caption);
-  TextH := Canvas.TextHeight(Caption);
+  Bmp.Canvas.Font.Assign(Font);
+  Bmp.Canvas.Font.Quality := fqAntialiased;
+  Bmp.Canvas.Font.Color := CorTexto;
+  Bmp.Canvas.Font.Height := -Round(H * 0.38);
+  while (Bmp.Canvas.Font.Height < -9 * S) and
+        (IconW + Gap + Bmp.Canvas.TextWidth(Caption) > W - 16 * S) do
+    Bmp.Canvas.Font.Height := Bmp.Canvas.Font.Height + 1;
+  TextW := Bmp.Canvas.TextWidth(Caption);
+  TextH := Bmp.Canvas.TextHeight(Caption);
 
   L := (W - (IconW + Gap + TextW)) div 2;
   T := (H - IconH) div 2;
 
-  Canvas.Brush.Style := bsSolid;
-  Canvas.Brush.Color := CorTexto;
-  Canvas.Pen.Color := CorTexto;
+  Bmp.Canvas.Brush.Style := bsSolid;
+  Bmp.Canvas.Brush.Color := CorTexto;
+  Bmp.Canvas.Pen.Color := CorTexto;
   if (FEstilo = esJogar) or (not Enabled) then
-    Canvas.Polygon([Point(L, T), Point(L, T + IconH), Point(L + IconW, T + IconH div 2)])
+    Bmp.Canvas.Polygon([Point(L, T), Point(L, T + IconH), Point(L + IconW, T + IconH div 2)])
   else
   begin
     // icone de download: haste, ponta da seta e base
-    Canvas.FillRect(Rect(L + IconW * 3 div 8, T, L + IconW * 5 div 8, T + IconH div 2));
-    Canvas.Polygon([Point(L, T + IconH * 3 div 8), Point(L + IconW, T + IconH * 3 div 8),
+    Bmp.Canvas.FillRect(Rect(L + IconW * 3 div 8, T, L + IconW * 5 div 8, T + IconH div 2));
+    Bmp.Canvas.Polygon([Point(L, T + IconH * 3 div 8), Point(L + IconW, T + IconH * 3 div 8),
                     Point(L + IconW div 2, T + IconH * 3 div 4)]);
-    Canvas.FillRect(Rect(L, T + IconH - Max(2, IconH div 7), L + IconW, T + IconH));
+    Bmp.Canvas.FillRect(Rect(L, T + IconH - Max(2 * S, IconH div 7), L + IconW, T + IconH));
   end;
 
-  Canvas.Brush.Style := bsClear;
-  Canvas.TextOut(L + IconW + Gap, (H - TextH) div 2, Caption);
+  Bmp.Canvas.Brush.Style := bsClear;
+  Bmp.Canvas.TextOut(L + IconW + Gap, (H - TextH) div 2, Caption);
+  finally
+    // tambem roda quando a barra de progresso sai com Exit
+    SetStretchBltMode(Canvas.Handle, HALFTONE);
+    SetBrushOrgEx(Canvas.Handle, 0, 0, nil);
+    StretchBlt(Canvas.Handle, 0, 0, Width, Height,
+      Bmp.Canvas.Handle, 0, 0, Bmp.Width, Bmp.Height, SRCCOPY);
+    Bmp.Free;
+  end;
 end;
 
 {BOTÃO STEAM - 04/04}

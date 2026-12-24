@@ -321,6 +321,40 @@ begin
     Progresso(50, AReadCount * 100 div AContentLength);
 end;
 
+// converte o link de compartilhamento do Google Drive em download direto
+function LinkDireto(const Url: string): string;
+var
+  p: Integer;
+  IdArq: string;
+begin
+  Result := Url;
+  if not Url.Contains('drive.google.com') then Exit;
+
+  p := Pos('/file/d/', Url);
+  if p > 0 then
+    IdArq := Copy(Url, p + 8, MaxInt)
+  else
+  begin
+    p := Pos('id=', Url);
+    if p = 0 then Exit;
+    IdArq := Copy(Url, p + 3, MaxInt);
+  end;
+  IdArq := IdArq.Split(['/', '?', '&'])[0];
+
+  Result := 'https://drive.usercontent.google.com/download?id=' + IdArq +
+            '&export=download&confirm=t';
+end;
+
+// todo ZIP comeca com "PK"; uma pagina HTML nao
+function EhZip(Arq: TStream): Boolean;
+var
+  Assinatura: array[0..1] of Byte;
+begin
+  Arq.Position := 0;
+  Result := (Arq.Read(Assinatura, 2) = 2) and
+            (Assinatura[0] = $50) and (Assinatura[1] = $4B);
+end;
+
 function TThreadInstalar.Baixar(const Url, Destino: string): Boolean;
 var
   Http: THTTPClient;
@@ -336,7 +370,8 @@ begin
       Http.OnReceiveData := Recebendo;
       Arq := TFileStream.Create(Destino, fmCreate);
       try
-        Result := (Http.Get(Url, Arq).StatusCode = 200) and not FCancelar;
+        Result := (Http.Get(LinkDireto(Url), Arq).StatusCode = 200) and not FCancelar
+                  and EhZip(Arq); // senao, tenta o backup
       finally
         Arq.Free;
       end;
@@ -476,6 +511,7 @@ begin
             PChar(Application.Title), MB_ICONERROR);
 
         Funcao_Config_Opcoes; // redesenha as opcoes e o botao
+        Form1_DGL.lvJogos.Invalidate; // atualiza o cinza da lista
       end);
   end;
 end;

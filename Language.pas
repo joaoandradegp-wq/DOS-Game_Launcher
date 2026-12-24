@@ -109,7 +109,7 @@ begin
  11: Result:='Servidor';
  12: Result:='Porta';
  13: Result:='Depuração';
- 14: Result:='INICIAR';
+ 14: Result:='JOGAR';
  15: Result:='SERVIDOR';
  16: Result:='Execute como Administrador para incluir as plataformas DosBox e ZDoom no Firewall do Windows.';
  17: Result:='Os serviços DGL foram incluídos no Firewall do Windows!';
@@ -228,7 +228,7 @@ begin
  11: Result:='Server';
  12: Result:='Port';
  13: Result:='Debug';
- 14: Result:='START';
+ 14: Result:='PLAY';
  15: Result:='SERVER ADDRESS';
  16: Result:='Run as Administrator to include DGL Services in Windows Firewall.';
  17: Result:='The DGL Services were included in Windows Firewall!';
