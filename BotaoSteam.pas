@@ -40,6 +40,15 @@ type
 
 implementation
 
+const
+  // fonte carregada de um arquivo junto do programa; sem o arquivo, usa Segoe UI
+  FONTE_ARQUIVO = 'CONFIG\font\Inter-Bold.ttf';
+  FONTE_NOME    = 'Inter';       // nome da familia, como aparece ao abrir o .ttf
+
+var
+  FonteCarregada: Boolean = False;
+  CaminhoFonte: string;
+
 {BOTÃO STEAM - 02/04}
 constructor TBotaoSteam.Create(AOwner: TComponent);
 begin
@@ -49,7 +58,13 @@ begin
   Cursor := crHandPoint;
   Width := 240;
   Height := 40;
-  Font.Name := 'Segoe UI';
+  if FonteCarregada then
+  begin
+    Font.Name := FONTE_NOME;
+    Font.Style := [fsBold];
+  end
+  else
+    Font.Name := 'Segoe UI';
   FProgresso := -1;
 end;
 
@@ -237,4 +252,13 @@ begin
 end;
 
 {BOTÃO STEAM - 04/04}
+initialization
+  CaminhoFonte := ExtractFilePath(ParamStr(0)) + FONTE_ARQUIVO;
+  if FileExists(CaminhoFonte) then
+    FonteCarregada := AddFontResourceEx(PChar(CaminhoFonte), FR_PRIVATE, nil) > 0;
+
+finalization
+  if FonteCarregada then
+    RemoveFontResourceEx(PChar(CaminhoFonte), FR_PRIVATE, nil);
+
 end.

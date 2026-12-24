@@ -309,6 +309,7 @@ begin
     begin
       Form1_DGL.btn_start.Progresso := Pct;
       Form1_DGL.btn_start.Caption := Format('%s... %d%%', [Lang_DGL(IdTexto), Pct]);
+      Form1_DGL.btn_start.Update; // desenha na hora
     end);
 end;
 
@@ -432,6 +433,10 @@ begin
         if FCancelar then Abort;
         raise Exception.Create(Lang_DGL(54));
       end;
+
+      // troca o texto antes de qualquer demora (antivirus, apagar, abrir o ZIP)
+      FUltimoPct := -1;
+      Progresso(51, 0);
 
       // so apaga a versao antiga depois que o download deu certo
       if (VersaoMaior(FDados.Versao, VersaoLocal(FId))) and JogoInstalado(FId) then
