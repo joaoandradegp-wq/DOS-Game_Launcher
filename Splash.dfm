@@ -12,7 +12,8 @@ object Form5_Splash: TForm5_Splash
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
-  Font.Name = 'MS Sans Serif'
+  Font.Name = 'Segoe UI'
+  Font.Quality = fqClearTypeNatural
   Font.Style = []
   FormStyle = fsStayOnTop
   Position = poScreenCenter
@@ -38770,9 +38771,9 @@ object Form5_Splash: TForm5_Splash
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
     Font.Height = -12
-    Font.Name = 'Verdana'
-    Font.Style = []
+    Font.Name = 'Segoe UI'
     Font.Quality = fqClearTypeNatural
+    Font.Style = []
     ParentFont = False
     Transparent = True
   end

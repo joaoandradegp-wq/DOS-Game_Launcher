@@ -9,7 +9,8 @@ object Form7_About: TForm7_About
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
-  Font.Name = 'MS Sans Serif'
+  Font.Name = 'Segoe UI'
+  Font.Quality = fqClearTypeNatural
   Font.Style = []
   KeyPreview = True
   Position = poMainFormCenter
@@ -34,6 +35,7 @@ object Form7_About: TForm7_About
     Font.Color = clWindowText
     Font.Height = -11
     Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = []
     ParentFont = False
     OnClick = SpeedButton1Click
@@ -47,7 +49,8 @@ object Form7_About: TForm7_About
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = []
     ParentFont = False
     Transparent = True
@@ -61,7 +64,8 @@ object Form7_About: TForm7_About
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
     Font.Height = -35
-    Font.Name = 'Calibri'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -75,7 +79,8 @@ object Form7_About: TForm7_About
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
     Font.Height = -12
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = []
     ParentFont = False
     Transparent = True
@@ -37219,6 +37224,7 @@ object Form7_About: TForm7_About
     Font.Color = clWindowText
     Font.Height = -11
     Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = []
     ParentFont = False
     ReadOnly = True

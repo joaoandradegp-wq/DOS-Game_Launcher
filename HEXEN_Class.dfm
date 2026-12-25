@@ -10,7 +10,8 @@ object Form8_HexenClass: TForm8_HexenClass
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
-  Font.Name = 'MS Sans Serif'
+  Font.Name = 'Segoe UI'
+  Font.Quality = fqClearTypeNatural
   Font.Style = []
   KeyPreview = True
   Position = poMainFormCenter
@@ -7870,7 +7871,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -7884,7 +7886,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -7898,7 +7901,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -7912,7 +7916,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -7926,7 +7931,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -7940,7 +7946,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -7954,7 +7961,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -7968,7 +7976,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -7982,7 +7991,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -7996,7 +8006,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -8010,7 +8021,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -8024,7 +8036,8 @@ object Form8_HexenClass: TForm8_HexenClass
     Font.Charset = ANSI_CHARSET
     Font.Color = clSilver
     Font.Height = -11
-    Font.Name = 'Verdana'
+    Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True

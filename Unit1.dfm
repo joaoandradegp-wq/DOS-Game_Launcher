@@ -14,7 +14,8 @@ object Form1_DGL: TForm1_DGL
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -33
-  Font.Name = 'MS Sans Serif'
+  Font.Name = 'Segoe UI'
+  Font.Quality = fqClearTypeNatural
   Font.Style = []
   KeyPreview = True
   Menu = MainMenu1
@@ -28,7 +29,7 @@ object Form1_DGL: TForm1_DGL
   DesignSize = (
     1899
     1383)
-  TextHeight = 37
+  TextHeight = 44
   object img_fundo: TImage
     Left = 1188
     Top = 786
@@ -79,6 +80,7 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -98,6 +100,7 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -117,6 +120,7 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -136,6 +140,7 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -155,6 +160,7 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -174,6 +180,7 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     Transparent = True
@@ -289,6 +296,7 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -33
     Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = []
     ParentFont = False
     TabOrder = 4
@@ -307,6 +315,7 @@ object Form1_DGL: TForm1_DGL
       Font.Color = clWindowText
       Font.Height = -33
       Font.Name = 'Segoe UI'
+      Font.Quality = fqClearTypeNatural
       Font.Style = []
       ParentFont = False
     end
@@ -325,6 +334,7 @@ object Form1_DGL: TForm1_DGL
       Font.Color = clWindowText
       Font.Height = -33
       Font.Name = 'Segoe UI'
+      Font.Quality = fqClearTypeNatural
       Font.Style = []
       ParentFont = False
     end
@@ -343,6 +353,7 @@ object Form1_DGL: TForm1_DGL
       Font.Color = clWindowText
       Font.Height = -33
       Font.Name = 'Segoe UI'
+      Font.Quality = fqClearTypeNatural
       Font.Style = []
       ParentFont = False
     end
@@ -359,7 +370,8 @@ object Form1_DGL: TForm1_DGL
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
       Font.Height = -33
-      Font.Name = 'Calibri'
+      Font.Name = 'Segoe UI'
+      Font.Quality = fqClearTypeNatural
       Font.Style = []
       ParentFont = False
       TabOrder = 2
@@ -381,7 +393,8 @@ object Form1_DGL: TForm1_DGL
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
       Font.Height = -33
-      Font.Name = 'Calibri'
+      Font.Name = 'Segoe UI'
+      Font.Quality = fqClearTypeNatural
       Font.Style = []
       ParentFont = False
       TabOrder = 3
@@ -400,7 +413,8 @@ object Form1_DGL: TForm1_DGL
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
       Font.Height = -33
-      Font.Name = 'Calibri'
+      Font.Name = 'Segoe UI'
+      Font.Quality = fqClearTypeNatural
       Font.Style = []
       ParentFont = False
       TabOrder = 4
@@ -460,6 +474,7 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -33
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 5
@@ -481,6 +496,7 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -33
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 7
@@ -501,6 +517,7 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -33
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 8
@@ -534,6 +551,7 @@ object Form1_DGL: TForm1_DGL
       Font.Color = clWindowText
       Font.Height = -33
       Font.Name = 'Segoe UI'
+      Font.Quality = fqClearTypeNatural
       Font.Style = []
       ParentFont = False
       Transparent = True
@@ -551,7 +569,8 @@ object Form1_DGL: TForm1_DGL
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
       Font.Height = -36
-      Font.Name = 'Calibri'
+      Font.Name = 'Segoe UI'
+      Font.Quality = fqClearTypeNatural
       Font.Style = []
       ParentFont = False
       TabOrder = 0
@@ -585,7 +604,8 @@ object Form1_DGL: TForm1_DGL
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
       Font.Height = -36
-      Font.Name = 'Calibri'
+      Font.Name = 'Segoe UI'
+      Font.Quality = fqClearTypeNatural
       Font.Style = []
       ParentFont = False
       TabOrder = 2
@@ -605,7 +625,8 @@ object Form1_DGL: TForm1_DGL
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
       Font.Height = -36
-      Font.Name = 'Calibri'
+      Font.Name = 'Segoe UI'
+      Font.Quality = fqClearTypeNatural
       Font.Style = []
       ItemHeight = 48
       ParentFont = False
@@ -627,7 +648,8 @@ object Form1_DGL: TForm1_DGL
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
       Font.Height = -36
-      Font.Name = 'Calibri'
+      Font.Name = 'Segoe UI'
+      Font.Quality = fqClearTypeNatural
       Font.Style = []
       ItemHeight = 48
       ItemIndex = 0
@@ -658,6 +680,7 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -33
     Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = []
     HideSelection = False
     OwnerDraw = True

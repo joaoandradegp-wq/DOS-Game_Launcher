@@ -9,7 +9,8 @@ object Form3_NameFun: TForm3_NameFun
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
-  Font.Name = 'MS Sans Serif'
+  Font.Name = 'Segoe UI'
+  Font.Quality = fqClearTypeNatural
   Font.Style = []
   Icon.Data = {
     000001000500101000000100080068050000560000002020100001000400E802
@@ -336,6 +337,7 @@ object Form3_NameFun: TForm3_NameFun
     Font.Color = clWindowText
     Font.Height = -9
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
   end
@@ -349,6 +351,7 @@ object Form3_NameFun: TForm3_NameFun
     Font.Color = clWindowText
     Font.Height = -9
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
   end
@@ -363,6 +366,7 @@ object Form3_NameFun: TForm3_NameFun
     Font.Color = clWindowText
     Font.Height = -9
     Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = []
     ParentFont = False
     OnClick = btn_aplicarClick
@@ -417,6 +421,7 @@ object Form3_NameFun: TForm3_NameFun
     Font.Color = clWindowText
     Font.Height = -9
     Font.Name = 'Segoe UI Semibold'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
   end
@@ -452,6 +457,7 @@ object Form3_NameFun: TForm3_NameFun
     Font.Color = clWindowText
     Font.Height = -11
     Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = []
     ItemHeight = 13
     ParentFont = False
@@ -467,6 +473,7 @@ object Form3_NameFun: TForm3_NameFun
     Font.Color = clWindowText
     Font.Height = -11
     Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = []
     ItemHeight = 13
     ParentFont = False
@@ -513,6 +520,7 @@ object Form3_NameFun: TForm3_NameFun
     Font.Color = clGray
     Font.Height = -11
     Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsItalic]
     ParentBackground = False
     ParentCtl3D = False
@@ -534,6 +542,7 @@ object Form3_NameFun: TForm3_NameFun
     Font.Color = clGray
     Font.Height = -11
     Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsItalic]
     ParentBackground = False
     ParentCtl3D = False

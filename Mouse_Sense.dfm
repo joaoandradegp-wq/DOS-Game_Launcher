@@ -9,7 +9,8 @@ object Form6_Mouse: TForm6_Mouse
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
-  Font.Name = 'MS Sans Serif'
+  Font.Name = 'Segoe UI'
+  Font.Quality = fqClearTypeNatural
   Font.Style = []
   KeyPreview = True
   Position = poMainFormCenter
@@ -49,6 +50,7 @@ object Form6_Mouse: TForm6_Mouse
     Font.Color = clWindowText
     Font.Height = -15
     Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 2
@@ -69,6 +71,7 @@ object Form6_Mouse: TForm6_Mouse
     Font.Color = clWindowText
     Font.Height = -15
     Font.Name = 'Segoe UI'
+    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 1

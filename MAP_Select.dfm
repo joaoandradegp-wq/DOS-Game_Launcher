@@ -13,8 +13,9 @@ object Form4_Select: TForm4_Select
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -33
-  Font.Name = 'MS Sans Serif'
+  Font.Name = 'Segoe UI'
   Font.Style = []
+  Font.Quality = fqClearTypeNatural
   KeyPreview = True
   Position = poMainFormCenter
   OnActivate = FormActivate
@@ -22,7 +23,7 @@ object Form4_Select: TForm4_Select
   OnCreate = FormCreate
   OnKeyPress = FormKeyPress
   PixelsPerInch = 288
-  TextHeight = 37
+  TextHeight = 45
   object label_capitulo: TLabel
     Left = 24
     Top = 360
@@ -38,6 +39,7 @@ object Form4_Select: TForm4_Select
     Font.Height = -32
     Font.Name = 'Segoe UI Semibold'
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
   end
   object label_episodio: TLabel
@@ -55,6 +57,7 @@ object Form4_Select: TForm4_Select
     Font.Height = -32
     Font.Name = 'Segoe UI Semibold'
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
   end
   object btn_aplicar: TSpeedButton
@@ -73,6 +76,7 @@ object Form4_Select: TForm4_Select
     Font.Height = -33
     Font.Name = 'Segoe UI'
     Font.Style = []
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     OnClick = btn_aplicarClick
   end
@@ -88,9 +92,10 @@ object Form4_Select: TForm4_Select
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
     Font.Height = -32
-    Font.Name = 'Calibri'
+    Font.Name = 'Segoe UI'
     Font.Style = []
-    ItemHeight = 39
+    Font.Quality = fqClearTypeNatural
+    ItemHeight = 45
     ParentFont = False
     TabOrder = 1
     OnClick = ListBox_CapituloClick
@@ -99,7 +104,7 @@ object Form4_Select: TForm4_Select
     Left = 24
     Top = 72
     Width = 699
-    Height = 267
+    Height = 275
     Margins.Left = 9
     Margins.Top = 9
     Margins.Right = 9
@@ -107,9 +112,10 @@ object Form4_Select: TForm4_Select
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
     Font.Height = -32
-    Font.Name = 'Calibri'
+    Font.Name = 'Segoe UI'
     Font.Style = []
-    ItemHeight = 39
+    Font.Quality = fqClearTypeNatural
+    ItemHeight = 45
     ParentFont = False
     TabOrder = 0
     OnClick = ListBox_EpisodioClick
