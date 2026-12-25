@@ -40,7 +40,7 @@ end;
 
 procedure TForm5_Splash.AjustarFonteLabel;
 const
-PERC_FONTE = 0.04;
+PERC_FONTE = 0.05;
 MIN_FONTE_PX = 14;
 begin
 Label1.ParentFont := False;

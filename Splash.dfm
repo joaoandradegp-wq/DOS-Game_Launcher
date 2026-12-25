@@ -13,8 +13,8 @@ object Form5_Splash: TForm5_Splash
   Font.Color = clWindowText
   Font.Height = -11
   Font.Name = 'Segoe UI'
-  Font.Quality = fqClearTypeNatural
   Font.Style = []
+  Font.Quality = fqClearTypeNatural
   FormStyle = fsStayOnTop
   Position = poScreenCenter
   Scaled = False
@@ -38765,15 +38765,15 @@ object Form5_Splash: TForm5_Splash
   object Label1: TLabel
     Left = 118
     Top = 244
-    Width = 345
-    Height = 14
+    Width = 282
+    Height = 15
     Caption = #169' 2026 JMBA Softwares. Todos os direitos reservados.'
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
     Font.Height = -12
     Font.Name = 'Segoe UI'
-    Font.Quality = fqClearTypeNatural
     Font.Style = []
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     Transparent = True
   end

@@ -1,34 +1,44 @@
 object Form6_Mouse: TForm6_Mouse
   Left = 627
   Top = 530
+  Margins.Left = 9
+  Margins.Top = 9
+  Margins.Right = 9
+  Margins.Bottom = 9
   BorderIcons = []
   BorderStyle = bsSingle
-  ClientHeight = 47
-  ClientWidth = 354
+  ClientHeight = 141
+  ClientWidth = 1062
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -11
+  Font.Height = -33
   Font.Name = 'Segoe UI'
-  Font.Quality = fqClearTypeNatural
   Font.Style = []
+  Font.Quality = fqClearTypeNatural
   KeyPreview = True
   Position = poMainFormCenter
   OnClose = FormClose
   OnCreate = FormCreate
   OnKeyPress = FormKeyPress
-  TextHeight = 13
+  PixelsPerInch = 288
+  TextHeight = 45
   object MouseSensitivity: TTrackBar
     AlignWithMargins = True
-    Left = 37
-    Top = 3
-    Width = 280
-    Height = 41
+    Left = 111
+    Top = 38
+    Width = 840
+    Height = 123
+    Margins.Left = 9
+    Margins.Top = 9
+    Margins.Right = 9
+    Margins.Bottom = 9
     LineSize = 1000
     Max = 30000
     Min = -30000
     TabOrder = 0
     TabStop = False
+    ThumbLength = 60
     TickMarks = tmBoth
     Touch.ParentTabletOptions = False
     Touch.TabletOptions = [toPressAndHold]
@@ -37,10 +47,14 @@ object Form6_Mouse: TForm6_Mouse
     OnChange = MouseSensitivityChange
   end
   object panel_positivo: TPanel
-    Left = 310
+    Left = 930
     Top = 0
-    Width = 44
-    Height = 47
+    Width = 132
+    Height = 141
+    Margins.Left = 9
+    Margins.Top = 9
+    Margins.Right = 9
+    Margins.Bottom = 9
     Align = alRight
     Alignment = taLeftJustify
     Anchors = [akLeft, akTop, akRight, akBottom]
@@ -48,20 +62,22 @@ object Form6_Mouse: TForm6_Mouse
     Caption = '  0'
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
-    Font.Height = -15
+    Font.Height = -45
     Font.Name = 'Segoe UI'
-    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     TabOrder = 2
-    ExplicitLeft = 315
-    ExplicitWidth = 45
   end
   object panel_negativo: TPanel
     Left = 0
     Top = 0
-    Width = 44
-    Height = 47
+    Width = 132
+    Height = 141
+    Margins.Left = 9
+    Margins.Top = 9
+    Margins.Right = 9
+    Margins.Bottom = 9
     Align = alLeft
     Alignment = taRightJustify
     Anchors = [akLeft, akTop, akRight, akBottom]
@@ -69,12 +85,11 @@ object Form6_Mouse: TForm6_Mouse
     Caption = '0  '
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
-    Font.Height = -15
+    Font.Height = -45
     Font.Name = 'Segoe UI'
-    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     TabOrder = 1
-    ExplicitWidth = 45
   end
 end
