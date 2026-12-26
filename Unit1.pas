@@ -20,6 +20,9 @@ var
 id:Integer;
 Map_Global,Nome_DLC_Global:String;
 //--------------------------------
+{PHOBOS MODE - 01/02}
+Phobos_Ativo:Boolean = False; //liga no About (10 cliques na imagem)
+//--------------------------------
 {VARIÁVEIS GLOBAIS}
 //------------------------------------------------------------------------
 IP_Externo_Global,IP_Interno_Global:String;
@@ -185,6 +188,10 @@ type
     procedure RxQuakeServerClick(Sender: TObject);
   private
     { Private declarations }
+    phobos_mode: TImage;   // criado em tempo de execução
+    procedure AtualizarBadgePhobos;
+    procedure PulsarBadge(Sender: TObject);
+    procedure DpiMudou(Sender: TObject; OldDPI, NewDPI: Integer);
     procedure WMMeasureItem(var Msg: TWMMeasureItem); message WM_MEASUREITEM;
   public
     { Public declarations }
@@ -234,7 +241,106 @@ SW_MouseAnalogY = 52312;
 implementation
 
 uses IniFiles, Funcoes, About, QUAKE_NameFun, Mouse_Sense, Language,
-     NO_DOSBOX_Bind, ZDOOM_Bind, DOSBOX_Bind_FPS, QUAKE_Bind, UIUtils, Instalador;
+     NO_DOSBOX_Bind, ZDOOM_Bind, DOSBOX_Bind_FPS, QUAKE_Bind, UIUtils, Instalador,
+     Winapi.GDIPAPI, Winapi.GDIPOBJ, System.Math;
+
+//selo no estilo "status online": Brilho vai de 0 (apagado) a 1 (aceso)
+procedure DesenharBadgePhobos(Img: TImage; H: Integer; Brilho: Single);
+const
+  TEXTO = 'PHOBOS MODE';
+var
+  Bmp: TBitmap;
+  G: TGPGraphics;
+  Pincel: TGPSolidBrush;
+  W, XTexto, Espaco: Integer;
+  CX, CY, Raio: Single;
+
+  procedure Circulo(Escala: Single; Alfa: Integer);
+  var
+    R: Single;
+  begin
+    R := Raio * Escala;
+    Pincel.SetColor(MakeColor(Alfa, 255, 140, 30));
+    G.FillEllipse(Pincel, CX - R, CY - R, 2 * R, 2 * R);
+  end;
+
+begin
+  Bmp := TBitmap.Create;
+  try
+    Bmp.PixelFormat := pf24bit;
+    Bmp.Canvas.Font.Name := 'Consolas';
+    Bmp.Canvas.Font.Height := -MulDiv(H, 58, 100);
+    Bmp.Canvas.Font.Quality := fqClearTypeNatural;
+
+    Espaco := H div 10;                 // espaço entre as letras
+    XTexto := MulDiv(H, 105, 100);
+    W := XTexto + Bmp.Canvas.TextWidth(TEXTO) + Length(TEXTO) * Espaco + H div 3;
+    Bmp.SetSize(W, H);
+
+    // fundo escuro com borda fina
+    Bmp.Canvas.Brush.Color := TColor($00050A10);
+    Bmp.Canvas.Pen.Color := TColor($00103050);
+    Bmp.Canvas.Rectangle(0, 0, W, H);
+
+    // bolinha com halo suave
+    CX := H * 0.55;
+    CY := H * 0.50;
+    Raio := H * 0.17;
+    G := TGPGraphics.Create(Bmp.Canvas.Handle);
+    Pincel := TGPSolidBrush.Create(MakeColor(255, 255, 140, 30));
+    try
+      G.SetSmoothingMode(SmoothingModeAntiAlias);
+      G.SetPixelOffsetMode(PixelOffsetModeHighQuality);
+      Circulo(2.5, Round(12 * Brilho));
+      Circulo(1.9, Round(25 * Brilho));
+      Circulo(1.4, Round(50 * Brilho));
+      Circulo(1.0, 110 + Round(145 * Brilho));
+    finally
+      Pincel.Free;
+      G.Free;
+    end;
+
+    Bmp.Canvas.Brush.Style := bsClear;
+    Bmp.Canvas.Font.Color := TColor($001E8CFF);   // laranja (BGR)
+    SetTextCharacterExtra(Bmp.Canvas.Handle, Espaco);
+    Bmp.Canvas.TextOut(XTexto, (H - Bmp.Canvas.TextHeight(TEXTO)) div 2, TEXTO);
+    SetTextCharacterExtra(Bmp.Canvas.Handle, 0);
+
+    Img.SetBounds(0, 0, W, H);
+    Img.Picture.Assign(Bmp);
+  finally
+    Bmp.Free;
+  end;
+end;
+
+procedure TForm1_DGL.AtualizarBadgePhobos;
+var
+  Brilho: Single;
+  Painel: TWinControl;
+begin
+  if phobos_mode = nil then
+    Exit;
+
+  // pulso suave: um ciclo a cada 2 segundos
+  Brilho := 0.5 + 0.5 * Sin((GetTickCount mod 2000) / 2000 * 2 * Pi);
+  DesenharBadgePhobos(phobos_mode, MulDiv(18, CurrentPPI, 96), Brilho);
+
+  // canto superior direito
+  Painel := phobos_mode.Parent;
+  Painel.SetBounds(ClientWidth - phobos_mode.Width - MulDiv(8, CurrentPPI, 96),
+    MulDiv(6, CurrentPPI, 96), phobos_mode.Width, phobos_mode.Height);
+  Painel.BringToFront;
+end;
+
+procedure TForm1_DGL.PulsarBadge(Sender: TObject);
+begin
+  AtualizarBadgePhobos;
+end;
+
+procedure TForm1_DGL.DpiMudou(Sender: TObject; OldDPI, NewDPI: Integer);
+begin
+  AtualizarBadgePhobos;
+end;
 
 var
 Arquivo_INI:TIniFile;
@@ -500,10 +606,42 @@ lvJogos.Columns[0].Width := lvJogos.ClientWidth;
 end;
 
 procedure TForm1_DGL.Menu_SobreClick(Sender: TObject);
+var
+  Painel: TPanel;
+  Pulso: TTimer;
 begin
 Application.CreateForm(TForm7_About, Form7_About);
 Form7_About.ShowModal;
 Form7_About.Free;
+
+  {PHOBOS MODE - 02/02}
+  //so atualiza a tela depois que o About fechou (o Form1 ja pode receber foco)
+  if Phobos_Ativo and (phobos_mode = nil) then
+  begin
+  //troca o fundo pela lua antes de qualquer outra coisa
+  MostrarFundo('phobos');
+  img_fundo.Repaint;
+
+  //cria o selo ao lado do campo de nome, alinhado à direita
+  //o painel garante que o selo fique por cima dos outros controles
+  Painel := TPanel.Create(Self);
+  Painel.Parent := Self;
+  Painel.BevelOuter := bvNone;
+  Painel.ParentBackground := False;
+  Painel.DoubleBuffered := True;
+
+  phobos_mode := TImage.Create(Self);
+  phobos_mode.Parent := Painel;
+  AtualizarBadgePhobos;
+  OnAfterMonitorDpiChanged := DpiMudou;
+
+  Pulso := TTimer.Create(Self);
+  Pulso.Interval := 50;
+  Pulso.OnTimer := PulsarBadge;
+
+    if (id > 0) and (not Menu_Debug.Checked) then
+    Funcao_Config_Opcoes;
+  end;
 end;
 
 procedure TForm1_DGL.lvJogosDblClick(Sender: TObject);
@@ -515,15 +653,22 @@ begin
 end;
 
 procedure TForm1_DGL.Timer1Timer(Sender: TObject);
+var
+  Base: string;
 begin
 
-   if not gif_dos.Visible then
-   Exit;
+  if not gif_dos.Visible then
+    Exit;
 
-   if gif_dos.Caption = 'C:\>_' then
-   gif_dos.Caption := 'C:\> '
-   else
-   gif_dos.Caption := 'C:\>_';
+  if Phobos_Ativo then
+    Base := 'C:\>phobos.exe'
+  else
+    Base := 'C:\>';
+
+  if gif_dos.Caption = Base + '_' then
+    gif_dos.Caption := Base + ' '
+  else
+    gif_dos.Caption := Base + '_';
 
 end;
 

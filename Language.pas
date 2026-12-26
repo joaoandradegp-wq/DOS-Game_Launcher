@@ -167,6 +167,9 @@ begin
  56: Result:='O ZIP foi extraído, mas faltam arquivos:';
  57: Result:='A atualização apaga a pasta do jogo, incluindo os saves. Continuar?';
  58: Result:='Há uma instalação em andamento. Cancelar e sair?';
+  {PHOBOS MODE - 01/02}
+ 59: Result:='Senha:';
+ 60: Result:='Senha incorreta.';
  end;
 
 end
@@ -286,6 +289,9 @@ begin
  56: Result:='The ZIP was extracted, but files are missing:';
  57: Result:='Updating deletes the game folder, including saves. Continue?';
  58: Result:='An installation is in progress. Cancel and exit?';
+  {PHOBOS MODE - 02/02}
+ 59: Result:='Password:';
+ 60: Result:='Wrong password.';
  end;
 
 end;

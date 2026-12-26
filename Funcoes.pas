@@ -36,8 +36,10 @@ const
   );
 }
 const
-  Fundos_Pos: array[0..12] of TFundoPos = (
-    (Nome:'default'; L:400; T:280; W:256; H:256),
+  Fundos_Pos: array[0..13] of TFundoPos = (
+    (Nome:'default'; L:400; T:260; W:256; H:256),
+    {PHOBOS MODE - 01/01}
+    (Nome:'phobos';  L:400; T:240; W:256; H:256),
     (Nome:'01';      L:350; T:10;  W:420; H:420),
     (Nome:'02';      L:302; T:72;  W:617; H:352),
     (Nome:'03-04';   L:220; T:6;   W:813; H:372),
@@ -236,6 +238,10 @@ Wic: TWICImage;
 Chave: string;
 Achou: Boolean;
 begin
+
+  // no Phobos mode o fundo fica sempre na lua
+  if Phobos_Ativo and (not SameText(Nome, 'phobos')) then
+    Exit;
 Nm := Nome;
 
   // Quake servidor usa a mesma posição do Quake
@@ -305,6 +311,15 @@ Final: TBitmap;
 Wic: TWICImage;
 Chave: string;
 begin
+
+  // no Phobos mode não mostra capa, só o gif_dos
+  if Phobos_Ativo then
+  begin
+    Form1_DGL.img_game.Picture := nil;
+    UIUtils.SetVisible(Form1_DGL.img_game, False);
+    UIUtils.SetVisible(Form1_DGL.gif_dos, True);
+    Exit;
+  end;
 
 Wic:=ObterCapa(Nome);   // do cache: NÃO liberar
 
@@ -1492,7 +1507,7 @@ begin
  Form1_DGL.Timer2.Enabled:=True;
 
    {QUAKEWORLD SERVER DEDICADO - MANTEM O IMG_GAME VISIVEL}
-   if (id = 8) and (Form1_DGL.RxQuakeServer.State=tssOn) then
+   if (id = 8) and (Form1_DGL.RxQuakeServer.State=tssOn) and (not Phobos_Ativo) then
    begin
    UIUtils.SetVisible(Form1_DGL.img_game, True);
    UIUtils.SetVisible(Form1_DGL.gif_dos , False);
@@ -1513,8 +1528,8 @@ begin
  SetVisible(Form1_DGL.loading_panel, False);
  Form1_DGL.Timer2.Enabled:=False;
  
- SetVisible(Form1_DGL.img_game , True);
- SetVisible(Form1_DGL.gif_dos  , False);
+  SetVisible(Form1_DGL.img_game , not Phobos_Ativo);
+  SetVisible(Form1_DGL.gif_dos  , Phobos_Ativo);
  SetEnabled(Form1_DGL.btn_start, True);
  //-------------------------------------
    if (Form1_DGL.check_servidor.Enabled = True) and (Array_Games[id][7] = 'ZDOOM') then

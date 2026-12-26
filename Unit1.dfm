@@ -15,8 +15,8 @@ object Form1_DGL: TForm1_DGL
   Font.Color = clWindowText
   Font.Height = -33
   Font.Name = 'Segoe UI'
-  Font.Quality = fqClearTypeNatural
   Font.Style = []
+  Font.Quality = fqClearTypeNatural
   KeyPreview = True
   Menu = MainMenu1
   Position = poScreenCenter
@@ -29,10 +29,10 @@ object Form1_DGL: TForm1_DGL
   DesignSize = (
     1899
     1383)
-  TextHeight = 44
+  TextHeight = 45
   object img_fundo: TImage
     Left = 1188
-    Top = 786
+    Top = 700
     Width = 801
     Height = 801
     Margins.Left = 9
@@ -67,8 +67,8 @@ object Form1_DGL: TForm1_DGL
     Shape = bsTopLine
   end
   object Label_Controle: TLabel
-    Left = 1551
-    Top = 822
+    Left = 1572
+    Top = 840
     Width = 117
     Height = 37
     Margins.Left = 9
@@ -80,15 +80,15 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
-    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     Transparent = True
     Visible = False
   end
   object Label_Sense: TLabel
-    Left = 1551
-    Top = 885
+    Left = 1572
+    Top = 903
     Width = 252
     Height = 37
     Margins.Left = 9
@@ -100,15 +100,15 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
-    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     Transparent = True
     Visible = False
   end
   object Label_Brutal: TLabel
-    Left = 1551
-    Top = 948
+    Left = 1572
+    Top = 966
     Width = 79
     Height = 37
     Margins.Left = 9
@@ -120,15 +120,15 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
-    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     Transparent = True
     Visible = False
   end
   object Label_Opcoes: TLabel
-    Left = 1551
-    Top = 1011
+    Left = 1572
+    Top = 1029
     Width = 102
     Height = 37
     Margins.Left = 9
@@ -140,15 +140,15 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
-    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     Transparent = True
     Visible = False
   end
   object Label_DM: TLabel
-    Left = 1551
-    Top = 1074
+    Left = 1572
+    Top = 1092
     Width = 176
     Height = 37
     Margins.Left = 9
@@ -160,15 +160,15 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
-    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     Transparent = True
     Visible = False
   end
   object Label_QuakeServer: TLabel
-    Left = 1551
-    Top = 1140
+    Left = 1572
+    Top = 1158
     Width = 242
     Height = 37
     Margins.Left = 9
@@ -180,8 +180,8 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -27
     Font.Name = 'Segoe UI Semibold'
-    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     Transparent = True
     Visible = False
@@ -278,6 +278,7 @@ object Form1_DGL: TForm1_DGL
       Font.Height = -36
       Font.Name = 'Consolas'
       Font.Style = [fsBold]
+      Font.Quality = fqClearTypeNatural
       ParentColor = False
       ParentFont = False
     end
@@ -296,15 +297,15 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -33
     Font.Name = 'Segoe UI'
-    Font.Quality = fqClearTypeNatural
     Font.Style = []
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     TabOrder = 4
     object Label1: TLabel
       Left = 24
-      Top = 177
-      Width = 154
-      Height = 45
+      Top = 180
+      Width = 130
+      Height = 38
       Margins.Left = 9
       Margins.Top = 9
       Margins.Right = 9
@@ -313,17 +314,17 @@ object Form1_DGL: TForm1_DGL
       Enabled = False
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
-      Font.Height = -33
+      Font.Height = -28
       Font.Name = 'Segoe UI'
-      Font.Quality = fqClearTypeNatural
       Font.Style = []
+      Font.Quality = fqClearTypeNatural
       ParentFont = False
     end
     object Label2: TLabel
       Left = 24
-      Top = 57
-      Width = 70
-      Height = 45
+      Top = 60
+      Width = 59
+      Height = 38
       Margins.Left = 9
       Margins.Top = 9
       Margins.Right = 9
@@ -332,17 +333,17 @@ object Form1_DGL: TForm1_DGL
       Enabled = False
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
-      Font.Height = -33
+      Font.Height = -28
       Font.Name = 'Segoe UI'
-      Font.Quality = fqClearTypeNatural
       Font.Style = []
+      Font.Quality = fqClearTypeNatural
       ParentFont = False
     end
     object Label3: TLabel
       Left = 24
-      Top = 297
-      Width = 105
-      Height = 45
+      Top = 300
+      Width = 90
+      Height = 38
       Margins.Left = 9
       Margins.Top = 9
       Margins.Right = 9
@@ -351,17 +352,17 @@ object Form1_DGL: TForm1_DGL
       Enabled = False
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
-      Font.Height = -33
+      Font.Height = -28
       Font.Name = 'Segoe UI'
-      Font.Quality = fqClearTypeNatural
       Font.Style = []
+      Font.Quality = fqClearTypeNatural
       ParentFont = False
     end
     object ip_local: TEdit
       Left = 24
       Top = 105
       Width = 363
-      Height = 48
+      Height = 46
       Margins.Left = 9
       Margins.Top = 9
       Margins.Right = 9
@@ -369,10 +370,10 @@ object Form1_DGL: TForm1_DGL
       Enabled = False
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
-      Font.Height = -33
+      Font.Height = -28
       Font.Name = 'Segoe UI'
-      Font.Quality = fqClearTypeNatural
       Font.Style = []
+      Font.Quality = fqClearTypeNatural
       ParentFont = False
       TabOrder = 2
       Text = '0.0.0.0'
@@ -384,7 +385,7 @@ object Form1_DGL: TForm1_DGL
       Left = 24
       Top = 225
       Width = 363
-      Height = 48
+      Height = 46
       Margins.Left = 9
       Margins.Top = 9
       Margins.Right = 9
@@ -392,10 +393,10 @@ object Form1_DGL: TForm1_DGL
       Enabled = False
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
-      Font.Height = -33
+      Font.Height = -28
       Font.Name = 'Segoe UI'
-      Font.Quality = fqClearTypeNatural
       Font.Style = []
+      Font.Quality = fqClearTypeNatural
       ParentFont = False
       TabOrder = 3
       Text = '0.0.0.0'
@@ -404,7 +405,7 @@ object Form1_DGL: TForm1_DGL
       Left = 24
       Top = 342
       Width = 363
-      Height = 48
+      Height = 46
       Margins.Left = 9
       Margins.Top = 9
       Margins.Right = 9
@@ -412,10 +413,10 @@ object Form1_DGL: TForm1_DGL
       Enabled = False
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
-      Font.Height = -33
+      Font.Height = -28
       Font.Name = 'Segoe UI'
-      Font.Quality = fqClearTypeNatural
       Font.Style = []
+      Font.Quality = fqClearTypeNatural
       ParentFont = False
       TabOrder = 4
       Text = '0'
@@ -472,10 +473,10 @@ object Form1_DGL: TForm1_DGL
     Enabled = False
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
-    Font.Height = -33
+    Font.Height = -32
     Font.Name = 'Segoe UI Semibold'
-    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     TabOrder = 5
     TabStop = True
@@ -494,10 +495,10 @@ object Form1_DGL: TForm1_DGL
     Enabled = False
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
-    Font.Height = -33
+    Font.Height = -32
     Font.Name = 'Segoe UI Semibold'
-    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     TabOrder = 7
     OnClick = check_servidorClick
@@ -515,10 +516,10 @@ object Form1_DGL: TForm1_DGL
     Enabled = False
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
-    Font.Height = -33
+    Font.Height = -32
     Font.Name = 'Segoe UI Semibold'
-    Font.Quality = fqClearTypeNatural
     Font.Style = [fsBold]
+    Font.Quality = fqClearTypeNatural
     ParentFont = False
     TabOrder = 8
     OnClick = RadioButton3Click
@@ -526,8 +527,8 @@ object Form1_DGL: TForm1_DGL
   object Panel1: TPanel
     Left = 15
     Top = 90
-    Width = 1008
-    Height = 54
+    Width = 1002
+    Height = 56
     Margins.Left = 9
     Margins.Top = 9
     Margins.Right = 9
@@ -551,16 +552,16 @@ object Form1_DGL: TForm1_DGL
       Font.Color = clWindowText
       Font.Height = -33
       Font.Name = 'Segoe UI'
-      Font.Quality = fqClearTypeNatural
       Font.Style = []
+      Font.Quality = fqClearTypeNatural
       ParentFont = False
       Transparent = True
     end
     object player_name: TEdit
-      Left = 123
+      Left = 117
       Top = 0
       Width = 363
-      Height = 52
+      Height = 53
       Margins.Left = 9
       Margins.Top = 9
       Margins.Right = 9
@@ -568,19 +569,19 @@ object Form1_DGL: TForm1_DGL
       Enabled = False
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
-      Font.Height = -36
+      Font.Height = -32
       Font.Name = 'Segoe UI'
-      Font.Quality = fqClearTypeNatural
       Font.Style = []
+      Font.Quality = fqClearTypeNatural
       ParentFont = False
       TabOrder = 0
       OnChange = player_nameChange
     end
     object cont_seta: TUpDown
-      Left = 585
+      Left = 579
       Top = 0
       Width = 48
-      Height = 52
+      Height = 56
       Margins.Left = 9
       Margins.Top = 9
       Margins.Right = 9
@@ -592,10 +593,10 @@ object Form1_DGL: TForm1_DGL
       TabOrder = 1
     end
     object cont_player: TEdit
-      Left = 504
+      Left = 498
       Top = 0
       Width = 81
-      Height = 52
+      Height = 53
       Margins.Left = 9
       Margins.Top = 9
       Margins.Right = 9
@@ -603,17 +604,17 @@ object Form1_DGL: TForm1_DGL
       Enabled = False
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
-      Font.Height = -36
+      Font.Height = -32
       Font.Name = 'Segoe UI'
-      Font.Quality = fqClearTypeNatural
       Font.Style = []
+      Font.Quality = fqClearTypeNatural
       ParentFont = False
       TabOrder = 2
       Text = '2'
       OnEnter = abfIntegerEdit1Enter
     end
     object combo_color: TComboBox
-      Left = 645
+      Left = 639
       Top = 0
       Width = 147
       Height = 54
@@ -626,8 +627,8 @@ object Form1_DGL: TForm1_DGL
       Font.Color = clWindowText
       Font.Height = -36
       Font.Name = 'Segoe UI'
-      Font.Quality = fqClearTypeNatural
       Font.Style = []
+      Font.Quality = fqClearTypeNatural
       ItemHeight = 48
       ParentFont = False
       TabOrder = 3
@@ -636,7 +637,7 @@ object Form1_DGL: TForm1_DGL
       OnDrawItem = combo_colorDrawItem
     end
     object combo_doom: TComboBox
-      Left = 810
+      Left = 804
       Top = 0
       Width = 198
       Height = 54
@@ -647,10 +648,10 @@ object Form1_DGL: TForm1_DGL
       Style = csOwnerDrawFixed
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
-      Font.Height = -36
+      Font.Height = -32
       Font.Name = 'Segoe UI'
-      Font.Quality = fqClearTypeNatural
       Font.Style = []
+      Font.Quality = fqClearTypeNatural
       ItemHeight = 48
       ItemIndex = 0
       ParentFont = False
@@ -680,8 +681,8 @@ object Form1_DGL: TForm1_DGL
     Font.Color = clWindowText
     Font.Height = -33
     Font.Name = 'Segoe UI'
-    Font.Quality = fqClearTypeNatural
     Font.Style = []
+    Font.Quality = fqClearTypeNatural
     HideSelection = False
     OwnerDraw = True
     ReadOnly = True
@@ -723,6 +724,7 @@ object Form1_DGL: TForm1_DGL
       Font.Height = -72
       Font.Name = 'Retro Gaming'
       Font.Style = [fsBold]
+      Font.Quality = fqClearTypeNatural
       ParentColor = False
       ParentFont = False
       Transparent = False
@@ -730,8 +732,8 @@ object Form1_DGL: TForm1_DGL
     end
   end
   object RxControle: TToggleSwitch
-    Left = 1437
-    Top = 819
+    Left = 1458
+    Top = 837
     Width = 105
     Height = 45
     Margins.Left = 9
@@ -750,8 +752,8 @@ object Form1_DGL: TForm1_DGL
     OnClick = RxControleClick
   end
   object RxSense: TToggleSwitch
-    Left = 1437
-    Top = 882
+    Left = 1458
+    Top = 900
     Width = 105
     Height = 45
     Margins.Left = 9
@@ -770,8 +772,8 @@ object Form1_DGL: TForm1_DGL
     OnClick = RxSenseClick
   end
   object RxBrutal: TToggleSwitch
-    Left = 1437
-    Top = 945
+    Left = 1458
+    Top = 963
     Width = 105
     Height = 45
     Margins.Left = 9
@@ -790,8 +792,8 @@ object Form1_DGL: TForm1_DGL
     OnClick = RxBrutalClick
   end
   object RxOpcoes: TToggleSwitch
-    Left = 1437
-    Top = 1008
+    Left = 1458
+    Top = 1026
     Width = 105
     Height = 45
     Margins.Left = 9
@@ -810,8 +812,8 @@ object Form1_DGL: TForm1_DGL
     OnClick = RxOpcoesClick
   end
   object RxDM: TToggleSwitch
-    Left = 1437
-    Top = 1071
+    Left = 1458
+    Top = 1089
     Width = 105
     Height = 45
     Margins.Left = 9
@@ -830,8 +832,8 @@ object Form1_DGL: TForm1_DGL
     OnClick = RxDMClick
   end
   object RxQuakeServer: TToggleSwitch
-    Left = 1437
-    Top = 1134
+    Left = 1458
+    Top = 1152
     Width = 105
     Height = 45
     Margins.Left = 9
@@ -1076,8 +1078,8 @@ object Form1_DGL: TForm1_DGL
     Enabled = False
     Interval = 450
     OnTimer = Timer2Timer
-    Left = 990
-    Top = 342
+    Left = 1254
+    Top = 246
   end
   object ImageCollection3: TImageCollection
     Images = <

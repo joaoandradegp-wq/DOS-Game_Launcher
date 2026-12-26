@@ -218,13 +218,23 @@ begin
   if FInstalando or (AId < 1) or (AId > 12) then Exit;
   Btn := Form1_DGL.btn_start;
 
-  if not JogoInstalado(AId) then
+  {PHOBOS MODE - 01/02}
+  // sem o Phobos Mode, jogo que nao existe deixa o botao apagado, sem INSTALAR
+  if (not JogoInstalado(AId)) and (not Phobos_Ativo) then
+  begin
+    Btn.Estilo := esJogar;
+    Btn.Caption := Lang_DGL(14);
+    Btn.Enabled := False;
+  end
+  else if not JogoInstalado(AId) then
   begin
     Btn.Estilo := esInstalar;
     Btn.Caption := Lang_DGL(48);
     Btn.Enabled := True;
   end
-  else if (Versoes[AId] <> '') and VersaoMaior(Versoes[AId], VersaoLocal(AId)) then
+  {PHOBOS MODE - 02/02}
+  // ATUALIZAR tambem so aparece no Phobos Mode
+  else if Phobos_Ativo and (Versoes[AId] <> '') and VersaoMaior(Versoes[AId], VersaoLocal(AId)) then
   begin
     Btn.Estilo := esAtualizar;
     Btn.Caption := Lang_DGL(49);

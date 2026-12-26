@@ -55,7 +55,7 @@ object Form7_About: TForm7_About
   end
   object Label1: TLabel
     Left = 549
-    Top = 190
+    Top = 170
     Width = 421
     Height = 45
     Margins.Left = 9
@@ -75,8 +75,8 @@ object Form7_About: TForm7_About
   object Label3: TLabel
     Left = 540
     Top = 72
-    Width = 1039
-    Height = 128
+    Width = 901
+    Height = 117
     Margins.Left = 9
     Margins.Top = 9
     Margins.Right = 9
@@ -85,7 +85,7 @@ object Form7_About: TForm7_About
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
     Font.Height = -96
-    Font.Name = 'Segoe UI'
+    Font.Name = 'Calibri'
     Font.Style = [fsBold]
     Font.Quality = fqClearTypeNatural
     ParentFont = False
